@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161b);--card:light-dark(#f4f6f8,#1e232a);--line:light-dark(#dfe4ea,#2d343d);--ink:light-dark(#17202a,#eef2f6);--mute:light-dark(#5b6876,#9aa7b4);--red:#e4572e;--redd:light-dark(#b8401c,#ff7a52);--sea:light-dark(#1d6fa5,#5aaee6);--sun:#ffc847;--ok:light-dark(#1f8a4c,#4fd08a);--okbg:light-dark(#e3f6ea,#173426);--nobg:light-dark(#fde8e2,#3a1f19)}
+:root{color-scheme:light dark;--red:#e4572e;--sun:#ffc847;--bg:#ffffff;--card:#f4f6f8;--line:#dfe4ea;--ink:#17202a;--mute:#5b6876;--redd:#b8401c;--sea:#1d6fa5;--ok:#1f8a4c;--okbg:#e3f6ea;--nobg:#fde8e2}@media (prefers-color-scheme:dark){:root{--bg:#13161b;--card:#1e232a;--line:#2d343d;--ink:#eef2f6;--mute:#9aa7b4;--redd:#ff7a52;--sea:#5aaee6;--ok:#4fd08a;--okbg:#173426;--nobg:#3a1f19}}:root[data-theme=dark]{--bg:#13161b;--card:#1e232a;--line:#2d343d;--ink:#eef2f6;--mute:#9aa7b4;--redd:#ff7a52;--sea:#5aaee6;--ok:#4fd08a;--okbg:#173426;--nobg:#3a1f19}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161b);--card:light-dark(#f4f6f8,#1e232a);--line:light-dark(#dfe4ea,#2d343d);--ink:light-dark(#17202a,#eef2f6);--mute:light-dark(#5b6876,#9aa7b4);--red:#e4572e;--redd:light-dark(#b8401c,#ff7a52);--sea:light-dark(#1d6fa5,#5aaee6);--sun:#ffc847;--ok:light-dark(#1f8a4c,#4fd08a);--okbg:light-dark(#e3f6ea,#173426);--nobg:light-dark(#fde8e2,#3a1f19)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -383,8 +384,8 @@ function boot(){
  $('#onb').classList.add('hide');$('#top').classList.remove('hide');$('#tabs').classList.remove('hide');
  document.querySelectorAll('[data-t]').forEach(el=>{if(L()[el.dataset.t]&&el.tagName==='SPAN')el.textContent=L()[el.dataset.t]});
  show(tab)}
-function top(){$('#topCourse').innerHTML=`${flag(S.target)}<span>${esc(L().name[S.target])}</span>`;$('#topXp').textContent=C().xp}
-function show(t){tab=t;top();
+function drawTop(){$('#topCourse').innerHTML=`${flag(S.target)}<span>${esc(L().name[S.target])}</span>`;$('#topXp').textContent=C().xp}
+function show(t){tab=t;drawTop();
  const map={path:'#pathView',verbs:'#verbsView',pass:'#passView',set:'#setView'};
  Object.entries(map).forEach(([k,s])=>$(s).classList.toggle('hide',k!==t));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
