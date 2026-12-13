@@ -14,7 +14,8 @@ function __showErr(m){try{window.__errs.push(m);var b=document.getElementById('e
 b.textContent='Passport could not start. Please screenshot this.\n\n'+window.__errs.join('\n')+'\n\n'+navigator.userAgent}catch(e){}}
 window.addEventListener('error',function(e){__showErr((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.code)return;__showErr('promise: '+(r&&r.message||r))});
-window.addEventListener('load',function(){setTimeout(function(){var ok=document.querySelector('#onb:not(.hide),#top:not(.hide)');if(!ok)__showErr('Nothing was shown after loading.')},1500)});
+window.__step='head';
+setTimeout(function(){var ok=document.querySelector('#onb:not(.hide),#top:not(.hide)');if(!ok)__showErr('Nothing was shown after 4 s. Last step reached: '+window.__step)},4000);
 </script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -44,6 +45,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 </style>
 </head>
 <body>
+<p id="bootMsg" style="text-align:center;padding:40px 16px;font:16px system-ui,sans-serif;color:#5b6876">Loading Passport… (test build 4)</p>
 <div class="app">
 
 <style>
@@ -272,8 +274,11 @@ nav#tabs svg{width:26px;height:26px}
 <div id="dlg"></div>
 </div>
 
+<script>window.__step="before content.js"</script>
 <script src="content.js"></script>
+<script>window.__step=(typeof UNITS!=="undefined")?"content.js loaded":"content.js MISSING"</script>
 <script>
+window.__step="main script started";
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -710,7 +715,9 @@ $('#setView').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dy'){S.courses[S.target]={xp:0,done:{},items:{}};save();$('#dlg').innerHTML='';show('path')}else if(e.target.id==='dn'||e.target.classList.contains('dlg'))$('#dlg').innerHTML=''});
 
 // ---------- start ----------
+window.__step='before boot';
 boot();
+window.__step='booted';try{document.getElementById('bootMsg').remove()}catch(e){}
 fetch('verbs.json').then(r=>r.json()).then(d=>{VERBS=d;if(tab==='verbs')renderVerbs()}).catch(()=>{});
 // browser speech recognition, wrapped to match the interface the lessons use
 DIC=(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null,cbP,cbF,cbS;
