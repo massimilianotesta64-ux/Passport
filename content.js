@@ -157,3 +157,50 @@ const UNITS = [
     en:{say:'What\'s the craic?',note:{it:'A Dublino "craic" (si pronuncia "crak") significa divertimento o novità. "What\'s the craic?" vuol dire "come va?".',es:'En Dublín "craic" (se pronuncia "crak") significa diversión o noticias. "What\'s the craic?" quiere decir "¿qué tal?".'}}}
  }
 ];
+
+// ---------- Brazilian Portuguese layer: merged into the units above, item by item ----------
+(function(){
+const PT=[
+ {theme:'Saudações e café',city:'Rio de Janeiro',
+  words:['olá','bom dia','obrigado','por favor','café','água','sim','tchau'],
+  sents:['Bom dia, como você está?','Estou bem, obrigado.','Um café, por favor.','Meu nome é Marco.','Prazer em te conhecer.','Um copo de água, por favor.'],
+  talk:[['Oi! O que você vai querer?','Um café, por favor.',['Tchau, obrigado.','Meu nome é Marco.']],
+        ['Mais alguma coisa?','Um copo de água, por favor.',['Bom dia.','Prazer em te conhecer.']]],
+  tip:{say:'Um cafezinho, por favor.',note:{en:'In Brazil a "cafezinho" is a small, strong, sweet coffee, often offered for free. Accepting one is a friendly gesture.',it:'In Brasile il "cafezinho" è un caffè piccolo, forte e zuccherato, spesso offerto gratis. Accettarlo è un gesto di cortesia.',es:'En Brasil el "cafezinho" es un café pequeño, fuerte y dulce, a menudo gratis. Aceptarlo es un gesto amable.'}},
+  ptNotes:{it:'Na Itália "un caffè" é um espresso. Peça "un caffè americano" se quiser um longo, e não peça cappuccino depois do almoço se quiser parecer local.',es:'Na Espanha, no bar, se diz "¿Me pones...?" (você me põe...?) em vez de "posso ter". Um "cortado" é um espresso com um pouco de leite.',en:'Na Grã-Bretanha "cheers" não serve só para brindar: também quer dizer "obrigado" e até "tchau".'}},
+ {theme:'No restaurante',city:'São Paulo',
+  words:['pão','vinho','mesa','cardápio','peixe','carne','a conta','delicioso'],
+  sents:['Uma mesa para dois, por favor.','Posso ver o cardápio?','Eu queria o peixe.','Eu não como carne.','Está delicioso!','A conta, por favor.'],
+  talk:[['Boa noite! Quantas pessoas?','Uma mesa para dois, por favor.',['A conta, por favor.','Está delicioso!']],
+        ['O que você vai comer?','Eu queria o peixe.',['Uma mesa para dois, por favor.','Bom dia.']],
+        ['Tudo certo?','Está delicioso! A conta, por favor.',['Eu queria o peixe.','Posso ver o cardápio?']]],
+  tip:{say:'Pode trazer a conta?',note:{en:'Brazilian restaurants usually add a 10% service charge to the bill. In São Paulo, "comida por quilo" places, where you pay by weight, are the classic cheap lunch.',it:'Nei ristoranti brasiliani di solito si aggiunge al conto il 10% di servizio. A San Paolo i locali "por quilo", dove paghi a peso, sono il pranzo economico per eccellenza.',es:'En los restaurantes brasileños suelen añadir un 10% de servicio a la cuenta. En São Paulo, los locales "por quilo", donde pagas al peso, son el almuerzo barato clásico.'}},
+  ptNotes:{it:'Os napolitanos elogiam a comida o tempo todo. "Che bontà!" (que delícia!) vale um sorriso, e na rua a pizza se dobra "a portafoglio".',es:'Na Espanha o garçom não traz a conta até você pedir. Almoça-se por volta das 14h e janta-se depois das 21h. Em Sevilha, as tapas se pedem uma rodada de cada vez.',en:'Nos pubs não há serviço de mesa: você pede e paga no balcão. "Can I get..." é muito mais comum que "I would like".'}},
+ {theme:'Pela cidade',city:'Salvador',
+  words:['estação','passagem','trem','rua','esquerda','direita','em frente','longe'],
+  sents:['Onde fica a estação?','Uma passagem para Roma, por favor.','Vire à esquerda.','Siga em frente.','É longe?','A que horas sai o trem?'],
+  talk:[['Posso ajudar?','Onde fica a estação?',['Está delicioso!','Um café, por favor.']],
+        ['Siga em frente e depois vire à esquerda.','É longe?',['Eu não como carne.','A conta, por favor.']]],
+  tip:{say:'Pode me deixar aqui?',note:{en:'In Salvador you wave to stop a bus and pay the conductor at the turnstile. "Pode me deixar aqui?" asks the driver to let you off here.',it:'A Salvador si fa segno con la mano per fermare l\'autobus e si paga il bigliettaio al tornello. "Pode me deixar aqui?" chiede all\'autista di farti scendere qui.',es:'En Salvador se hace una señal con la mano para parar el autobús y se paga al cobrador en el torniquete. "Pode me deixar aqui?" pide al conductor que te deje aquí.'}},
+  ptNotes:{it:'Nos trens regionais italianos é preciso validar ("convalidare") o bilhete de papel antes de embarcar, senão você pode levar multa.',es:'Em Barcelona se fala catalão além do espanhol. As placas dizem "sortida" para saída, e um "bon dia" é sempre bem recebido.',en:'Nos ônibus britânicos você faz sinal com a mão para ele parar, e agradece ao motorista ao descer: "Thank you!" ou "Cheers, driver!".'}},
+ {theme:'Fazendo compras',city:'Belo Horizonte',
+  words:['quanto','barato','caro','loja','cartão','dinheiro','tamanho','grande'],
+  sents:['Quanto custa?','Está muito caro.','Posso pagar com cartão?','Vocês têm um tamanho maior?','Só estou olhando.','Vou levar.'],
+  talk:[['Olá, está procurando alguma coisa?','Só estou olhando.',['Onde fica a estação?','A conta, por favor.']],
+        ['Esta custa trinta reais.','Vou levar. Posso pagar com cartão?',['Vire à esquerda.','Eu não como carne.']]],
+  tip:{say:'Faz um desconto?',note:{en:'At markets like Belo Horizonte\'s Mercado Central, "Faz um desconto?" is a normal question. Shops also let you pay "parcelado", in instalments, even for small things.',it:'Nei mercati come il Mercado Central di Belo Horizonte chiedere "Faz um desconto?" è normale. I negozi ti fanno pagare anche "parcelado", a rate, pure per piccole spese.',es:'En mercados como el Mercado Central de Belo Horizonte, "Faz um desconto?" es una pregunta normal. Las tiendas también te dejan pagar "parcelado", a plazos, incluso compras pequeñas.'}},
+  ptNotes:{it:'Nas lojas de Milão os preços são fixos, mas nos mercados você pode tentar "Mi fa uno sconto?" (me faz um desconto?). Cumprimente sempre ao entrar.',es:'No Mercado Central de Valência os vendedores tratam todo mundo por "tú". "¿Me lo dejas más barato?" é o jeito simpático de pedir desconto.',en:'Em Liverpool e no norte da Inglaterra as pessoas te chamam de "love" ou "mate" mesmo sem te conhecer. "Ta" quer dizer obrigado.'}},
+ {theme:'Fazendo amigos',city:'Florianópolis',
+  words:['amigo','trabalho','hoje à noite','música','número de telefone','fim de semana','divertido','amanhã'],
+  sents:['De onde você é?','Sou inglês.','Você trabalha com o quê?','Quer vir hoje à noite?','Eu gosto desta música.','Até amanhã!'],
+  talk:[['Oi! De onde você é?','Sou inglês.',['Quanto custa?','Vire à esquerda.']],
+        ['Hoje à noite vamos a um show. Quer vir?','Sim! Eu gosto desta música.',['Vou levar.','Uma mesa para dois, por favor.']],
+        ['Ótimo! Até amanhã?','Até amanhã!',['É longe?','Posso pagar com cartão?']]],
+  tip:{say:'Bora?',note:{en:'"Bora" (from "vamos embora") is how Brazilians say "shall we go?". In Florianópolis many plans start with "Bora pra praia?".',it:'"Bora" (da "vamos embora") è il modo brasiliano di dire "andiamo?". A Florianópolis molti programmi iniziano con "Bora pra praia?" (spiaggia?).',es:'"Bora" (de "vamos embora") es la forma brasileña de decir "¿vamos?". En Florianópolis muchos planes empiezan con "Bora pra praia?" (¿a la playa?).'}},
+  ptNotes:{it:'Em Bolonha os amigos se encontram para o "aperitivo" por volta das 19h: a bebida vem com petiscos grátis. "Ci prendiamo uno spritz?" é o convite clássico.',es:'"Quedar" quer dizer se encontrar: "¿Quedamos mañana?". Em Granada muitos bares ainda dão uma tapa grátis com cada bebida.',en:'Em Dublin "craic" (pronuncia-se "crak") significa diversão ou novidades. "What\'s the craic?" quer dizer "e aí, tudo bem?".'}}
+];
+PT.forEach((p,i)=>{const u=UNITS[i];u.theme.pt=p.theme;u.city.pt=p.city;
+ p.words.forEach((w,j)=>u.words[j].pt=w);p.sents.forEach((s,j)=>u.sents[j].pt=s);
+ p.talk.forEach(([npc,ok,no],j)=>{const t=u.talk[j];t.npc.pt=npc;t.ok.pt=ok;no.forEach((x,k)=>t.no[k].pt=x)});
+ u.tip.pt=p.tip;Object.entries(p.ptNotes).forEach(([lang,n])=>u.tip[lang].note.pt=n)});
+})();

@@ -45,7 +45,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 </style>
 </head>
 <body>
-<p id="bootMsg" style="text-align:center;padding:40px 16px;font:16px system-ui,sans-serif;color:#5b6876">Loading Passport… (test build 4)</p>
+<p id="bootMsg" style="text-align:center;padding:40px 16px;font:16px system-ui,sans-serif;color:#5b6876">Loading Passport… (test build 5)</p>
 <div class="app">
 
 <style>
@@ -283,14 +283,14 @@ window.__step="main script started";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const LANGS=['en','it','es'];
-const OWN={en:'English',it:'Italiano',es:'Español'};
-const FLAG={en:['#012169','#fff','#c8102e'],it:['#009246','#fff','#ce2b37'],es:['#aa151b','#f1bf00','#aa151b']};
+const LANGS=['en','it','es','pt'];
+const OWN={en:'English',it:'Italiano',es:'Español',pt:'Português'};
+const FLAG={en:['#012169','#fff','#c8102e'],it:['#009246','#fff','#ce2b37'],es:['#aa151b','#f1bf00','#aa151b'],pt:['#009c3b','#ffdf00','#002776']};
 const flag=l=>`<span class="flag" aria-hidden="true">${FLAG[l].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
 const UCOL=['#e4572e','#1d6fa5','#c2410c','#7c3aed','#0e7490'];
 
 const T={
-en:{name:{en:'English',it:'Italian',es:'Spanish'},sub:'Learn English, Italian or Spanish one city at a time.',q1:'I speak',q2:'I want to learn',start:'Start',promise:['No ads','No energy to refill','No notifications','Free'],
+en:{name:{en:'English',it:'Italian',es:'Spanish',pt:'Portuguese (Brazil)'},sub:'Learn English, Italian, Spanish or Portuguese one city at a time.',q1:'I speak',q2:'I want to learn',start:'Start',promise:['No ads','No energy to refill','No notifications','Free'],
  tPath:'Path',tVerbs:'Verbs',tPass:'Passport',tSet:'Settings',unit:'Unit',l1:'Words',l2:'Phrases',l3:'Practice',cp:'Checkpoint',jump:'Jump here',
  rev:'Review',revS:n=>n?`${n} things are ready to refresh`:'Nothing due. Practise anyway?',go:'Go',check:'Check',cont:'Continue',good:['Nice!','Correct!','Spot on!','Great!'],bad:'Not quite',correct:'Correct answer:',accent:'Watch the accents:',
  qChoose:'Choose the right translation',qListen:'What do you hear?',qBuild:'Translate this sentence',qType:'Type this in ',qSpeak:'Say this out loud',qRepeat:'Listen, then repeat it out loud',qTalk:'Reply to the conversation',
@@ -302,7 +302,7 @@ en:{name:{en:'English',it:'Italian',es:'Spanish'},sub:'Learn English, Italian or
  about:'No ads, no energy, no streaks, no notifications. Learn when you want.',sample:'Test version: 5 cities per language, 40 verbs. Progress is saved on this phone.',
  tDict:'Dictionary',dTitle:'My dictionary',dCount:(w,p)=>`${w} words · ${p} phrases`,dWords:'Words',dPhr:'Phrases',dSearch:'Search in either language',dAz:'A–Z',dNew:'Newest',dEmpty:'Your dictionary fills up as you learn. Finish a lesson and your new words appear here.',dNone:'Nothing matches.',dPrac:n=>`Practise ${n} words you're still learning`,dPracAll:'Practise my words',
  bdg:{first:['First steps','Finish your first lesson'],city:['First stamp','Complete a city checkpoint'],perfect:['Flawless','A lesson with no mistakes'],verbs:['Verb explorer','Look up 10 verbs'],voice:['Found my voice','Complete 5 speaking exercises'],memory:['Memory keeper','Finish a review session'],a1:['A1 traveller','Stamp all 5 cities']}},
-it:{name:{en:'Inglese',it:'Italiano',es:'Spagnolo'},sub:'Impara inglese, italiano o spagnolo una città alla volta.',q1:'Parlo',q2:'Voglio imparare',start:'Inizia',promise:['Niente pubblicità','Niente energia da ricaricare','Nessuna notifica','Gratis'],
+it:{name:{en:'Inglese',it:'Italiano',es:'Spagnolo',pt:'Portoghese (Brasile)'},sub:'Impara inglese, italiano, spagnolo o portoghese una città alla volta.',q1:'Parlo',q2:'Voglio imparare',start:'Inizia',promise:['Niente pubblicità','Niente energia da ricaricare','Nessuna notifica','Gratis'],
  tPath:'Percorso',tVerbs:'Verbi',tPass:'Passaporto',tSet:'Impostazioni',unit:'Unità',l1:'Parole',l2:'Frasi',l3:'Pratica',cp:'Traguardo',jump:'Salta qui',
  rev:'Ripasso',revS:n=>n?`${n} elementi da ripassare`:'Niente da ripassare. Ti eserciti lo stesso?',go:'Vai',check:'Controlla',cont:'Continua',good:['Bravo!','Esatto!','Perfetto!','Ottimo!'],bad:'Non proprio',correct:'Risposta corretta:',accent:'Attenzione agli accenti:',
  qChoose:'Scegli la traduzione giusta',qListen:'Cosa senti?',qBuild:'Traduci questa frase',qType:'Scrivi in ',qSpeak:'Dillo ad alta voce',qRepeat:'Ascolta e ripeti ad alta voce',qTalk:'Rispondi nella conversazione',
@@ -314,7 +314,7 @@ it:{name:{en:'Inglese',it:'Italiano',es:'Spagnolo'},sub:'Impara inglese, italian
  about:'Niente pubblicità, niente energia, niente serie, niente notifiche. Impari quando vuoi.',sample:'Versione di prova: 5 città per lingua, 40 verbi. I progressi restano su questo telefono.',
  tDict:'Dizionario',dTitle:'Il mio dizionario',dCount:(w,p)=>`${w} parole · ${p} frasi`,dWords:'Parole',dPhr:'Frasi',dSearch:'Cerca in una delle due lingue',dAz:'A–Z',dNew:'Più recenti',dEmpty:'Il dizionario si riempie mentre impari. Finisci una lezione e le parole nuove appariranno qui.',dNone:'Nessun risultato.',dPrac:n=>`Esercitati su ${n} parole ancora da imparare`,dPracAll:'Esercitati con le mie parole',
  bdg:{first:['Primi passi','Finisci la prima lezione'],city:['Primo timbro','Completa il traguardo di una città'],perfect:['Senza errori','Una lezione senza sbagli'],verbs:['Esploratore di verbi','Cerca 10 verbi'],voice:['Ho trovato la voce','Completa 5 esercizi orali'],memory:['Memoria di ferro','Finisci un ripasso'],a1:['Viaggiatore A1','Timbra tutte e 5 le città']}},
-es:{name:{en:'Inglés',it:'Italiano',es:'Español'},sub:'Aprende inglés, italiano o español ciudad a ciudad.',q1:'Hablo',q2:'Quiero aprender',start:'Empezar',promise:['Sin anuncios','Sin energía que recargar','Sin notificaciones','Gratis'],
+es:{name:{en:'Inglés',it:'Italiano',es:'Español',pt:'Portugués (Brasil)'},sub:'Aprende inglés, italiano, español o portugués ciudad a ciudad.',q1:'Hablo',q2:'Quiero aprender',start:'Empezar',promise:['Sin anuncios','Sin energía que recargar','Sin notificaciones','Gratis'],
  tPath:'Ruta',tVerbs:'Verbos',tPass:'Pasaporte',tSet:'Ajustes',unit:'Unidad',l1:'Palabras',l2:'Frases',l3:'Práctica',cp:'Prueba',jump:'Saltar aquí',
  rev:'Repaso',revS:n=>n?`${n} cosas listas para repasar`:'Nada pendiente. ¿Practicas igualmente?',go:'Ir',check:'Comprobar',cont:'Continuar',good:['¡Bien!','¡Correcto!','¡Perfecto!','¡Genial!'],bad:'Casi',correct:'Respuesta correcta:',accent:'Ojo con las tildes:',
  qChoose:'Elige la traducción correcta',qListen:'¿Qué oyes?',qBuild:'Traduce esta frase',qType:'Escribe en ',qSpeak:'Dilo en voz alta',qRepeat:'Escucha y repítelo en voz alta',qTalk:'Responde en la conversación',
@@ -326,6 +326,18 @@ es:{name:{en:'Inglés',it:'Italiano',es:'Español'},sub:'Aprende inglés, italia
  about:'Sin anuncios, sin energía, sin rachas, sin notificaciones. Aprende cuando quieras.',sample:'Versión de prueba: 5 ciudades por idioma, 40 verbos. El progreso se guarda en este teléfono.',
  tDict:'Diccionario',dTitle:'Mi diccionario',dCount:(w,p)=>`${w} palabras · ${p} frases`,dWords:'Palabras',dPhr:'Frases',dSearch:'Busca en cualquiera de los dos idiomas',dAz:'A–Z',dNew:'Recientes',dEmpty:'Tu diccionario se llena mientras aprendes. Termina una lección y tus palabras nuevas aparecerán aquí.',dNone:'Sin resultados.',dPrac:n=>`Practica ${n} palabras que aún estás aprendiendo`,dPracAll:'Practica mis palabras',
  bdg:{first:['Primeros pasos','Termina tu primera lección'],city:['Primer sello','Completa la prueba de una ciudad'],perfect:['Impecable','Una lección sin fallos'],verbs:['Explorador de verbos','Busca 10 verbos'],voice:['Encontré mi voz','Completa 5 ejercicios orales'],memory:['Memoria de elefante','Termina un repaso'],a1:['Viajero A1','Sella las 5 ciudades']}}
+,pt:{name:{en:'Inglês',it:'Italiano',es:'Espanhol',pt:'Português'},sub:'Aprenda inglês, italiano, espanhol ou português uma cidade de cada vez.',q1:'Eu falo',q2:'Quero aprender',start:'Começar',promise:['Sem anúncios','Sem energia para recarregar','Sem notificações','Grátis'],
+ tPath:'Trilha',tVerbs:'Verbos',tPass:'Passaporte',tSet:'Ajustes',unit:'Unidade',l1:'Palavras',l2:'Frases',l3:'Prática',cp:'Desafio',jump:'Pular para cá',
+ rev:'Revisão',revS:n=>n?`${n} itens prontos para revisar`:'Nada pendente. Quer praticar mesmo assim?',go:'Ir',check:'Verificar',cont:'Continuar',good:['Boa!','Certo!','Perfeito!','Ótimo!'],bad:'Quase',correct:'Resposta certa:',accent:'Atenção aos acentos:',
+ qChoose:'Escolha a tradução certa',qListen:'O que você ouve?',qBuild:'Traduza esta frase',qType:'Escreva em ',qSpeak:'Diga em voz alta',qRepeat:'Ouça e repita em voz alta',qTalk:'Responda na conversa',
+ tapMic:'Toque no microfone e fale',listening:'Ouvindo… toque de novo quando terminar',noMic:'Para falar é preciso o microfone, que aqui não está disponível. Ouça e repita em voz alta.',saidIt:'Já falei',cantSpeak:'Não posso falar agora',skipNoPen:'Pulado, sem penalidade',heardPct:p=>`Entendemos ${p}% das palavras`,
+ done:'Lição concluída!',cpDone:'Cidade carimbada!',xp:'XP ganhos',acc:'Precisão',local:'Como os locais dizem',
+ vTitle:'Verbos',vSub:'Digite um verbo na sua língua ou na que você está aprendendo, por exemplo "ser".',vPh:'ex. ser, ir, comer',vFind:'Buscar',vNone:'Nada encontrado. Tente um destes:',vIn:'em',
+ pTitle:'Seu passaporte',lvl:'Nível',cities:'Cidades',badges:'Medalhas',words:'Palavras',
+ sTitle:'Ajustes',course:'Curso',iSpeak:'Eu falo',iLearn:'Aprendo',mute:'Não posso falar agora',muteS:'Pular exercícios de fala por 1 hora',slow:'Áudio mais lento',slowS:'Áudio nativo num ritmo mais calmo',reset:'Zerar este curso',resetQ:'Zerar todo o progresso deste curso?',yes:'Zerar',no:'Cancelar',
+ about:'Sem anúncios, sem energia, sem sequências, sem notificações. Aprenda quando quiser.',sample:'Versão de teste: 5 cidades por idioma, 40 verbos. O progresso fica salvo neste celular.',
+ tDict:'Dicionário',dTitle:'Meu dicionário',dCount:(w,p)=>`${w} palavras · ${p} frases`,dWords:'Palavras',dPhr:'Frases',dSearch:'Busque em qualquer um dos idiomas',dAz:'A–Z',dNew:'Recentes',dEmpty:'Seu dicionário vai se enchendo enquanto você aprende. Termine uma lição e as palavras novas aparecem aqui.',dNone:'Nada encontrado.',dPrac:n=>`Pratique ${n} palavras que você ainda está aprendendo`,dPracAll:'Praticar minhas palavras',
+ bdg:{first:['Primeiros passos','Termine sua primeira lição'],city:['Primeiro carimbo','Complete o desafio de uma cidade'],perfect:['Impecável','Uma lição sem erros'],verbs:['Explorador de verbos','Procure 10 verbos'],voice:['Encontrei minha voz','Complete 5 exercícios de fala'],memory:['Memória de elefante','Termine uma revisão'],a1:['Viajante A1','Carimbe as 5 cidades']}}
 };
 const BICON={first:'<path d="M5 19l4-9 4 5 3-3 3 7z"/>',city:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>',perfect:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',verbs:'<path d="M4 6h16M4 12h10M4 18h13"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>',memory:'<path d="M12 4a8 8 0 1 0 8 8M12 8v4l3 2"/>',a1:'<path d="M4 20l8-16 8 16M7 14h10"/>'};
 
@@ -343,7 +355,7 @@ const lname=x=>{const n=L().name[x];return S.native==='en'?n:n.toLowerCase()};
 
 // ---------- audio ----------
 let TTS=null,DIC=null;
-const CODE={en:'en-GB',it:'it',es:'es'},WCODE={en:'en-GB',it:'it-IT',es:'es-ES'};
+const CODE={en:'en-GB',it:'it',es:'es',pt:'pt-BR'},WCODE={en:'en-GB',it:'it-IT',es:'es-ES',pt:'pt-BR'};
 let ttsP=null;
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;z-index:60;max-width:90vw;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)}
 let sayId=0;
@@ -602,10 +614,32 @@ let VERBS=null,vQuery='',vPick=0;
 const VLAB={
  it:{pres:'Presente',prog:'Presente progressivo (stare + gerundio)',perf:'Passato prossimo',impf:'Imperfetto',pret:'Passato remoto',fut:'Futuro semplice',cond:'Condizionale presente',subj:'Congiuntivo presente',subjI:'Congiuntivo imperfetto',imp:'Imperativo'},
  es:{pres:'Presente',prog:'Presente continuo (estar + gerundio)',perf:'Pretérito perfecto',impf:'Pretérito imperfecto',pret:'Pretérito indefinido',fut:'Futuro simple',cond:'Condicional simple',subj:'Presente de subjuntivo',subjI:'Imperfecto de subjuntivo',imp:'Imperativo'},
+ pt:{pres:'Presente',prog:'Presente contínuo (estar + gerúndio)',perf:'Pretérito perfeito',impf:'Pretérito imperfeito',pret:'Pretérito perfeito',fut:'Futuro do presente',cond:'Futuro do pretérito',subj:'Presente do subjuntivo',subjI:'Imperfeito do subjuntivo',imp:'Imperativo'},
  en:{pres:'Present simple',prog:'Present continuous',perf:'Present perfect',impf:'Past continuous',pret:'Past simple',fut:'Future (will)',cond:'Conditional (would)',subj:'Subjunctive',subjI:'Past subjunctive',imp:'Imperative'}};
 const TORD=['pres','prog','perf','pret','impf','fut','cond','subj','subjI','imp'];
-const PRO={it:['io','tu','lui/lei','noi','voi','loro'],es:['yo','tú','él/ella','nosotros','vosotros','ellos'],en:['I','you','he/she','we','you (pl.)','they']};
-const SUBP={it:['che ',''],es:['que ',''],en:['(that) ','(if) ']};
+const PRO={it:['io','tu','lui/lei','noi','voi','loro'],es:['yo','tú','él/ella','nosotros','vosotros','ellos'],en:['I','you','he/she','we','you (pl.)','they'],pt:['eu','tu','ele/ela/você','nós','vós','eles/vocês']};
+const SUBP={it:['che ',''],es:['que ',''],en:['(that) ','(if) '],pt:['que ','se ']};
+const NOTES_PT={
+ be:{pt:{en:'Portuguese splits "to be" in two, like Spanish. "Ser" for identity, origin and what something is ("Sou inglês"). "Estar" for states and feelings ("Estou cansado"). For places Brazilians often use "ficar": "Onde fica a estação?".',it:'Il portoghese divide "essere" in due, come lo spagnolo. "Ser" per identità, origine e ciò che una cosa è ("Sou italiano"). "Estar" per stati e sensazioni ("Estou cansado"). Per i luoghi in Brasile si usa spesso "ficar": "Onde fica a estação?".',es:'Igual que en español: "ser" para identidad y origen ("Sou espanhol"), "estar" para estados ("Estou cansado"). Para lugares en Brasil se usa mucho "ficar": "Onde fica a estação?".'},
+  it:{pt:'"Essere" é o verbo principal. O italiano usa "stare" para como você está ("Come stai?"), ações em andamento ("Sto mangiando") e em "Stai zitto".'},
+  es:{pt:'Como em português: "ser" para identidade e origem ("Soy brasileño"), "estar" para estados ("Estoy cansado").'},
+  en:{pt:'"To be" cobre ao mesmo tempo "ser" e "estar": "I am tired" = "Estou cansado", "I am English" = "Sou inglês".'}},
+ stay:{pt:{en:'"Ficar" is to stay, and also "to be located" ("Onde fica?") and "to become" ("Fiquei feliz").',it:'"Ficar" è restare, ma anche "trovarsi" ("Onde fica?") e "diventare" ("Fiquei feliz").',es:'"Ficar" es quedarse, y también "estar situado" ("Onde fica?") y "ponerse" ("Fiquei feliz").'},
+  it:{pt:'"Stare" é ficar e também o "estar" do dia a dia ("Sto bene"). "Restare" é permanecer.'}},
+ have:{pt:{en:'"Ter" is to have. In Brazil it also means "there is": "Tem café?" (Is there coffee?). "Haver" is more formal: "Há um problema".',it:'"Ter" è avere. In Brasile vuol dire anche "c\'è": "Tem café?". "Haver" è più formale: "Há um problema".',es:'"Ter" es tener. En Brasil también significa "hay": "Tem café?". "Haver" es más formal: "Há um problema".'},
+  es:{pt:'"Tener" é ter, possuir. "Haber" é só o auxiliar dos tempos compostos ("He comido"), e "hay" quer dizer "tem/há".'}},
+ know:{pt:{en:'"Saber" is to know a fact or how to do something. "Conhecer" is to know a person or a place.',it:'"Saber" = "sapere" (un fatto, saper fare). "Conhecer" = "conoscere" (persone e luoghi).',es:'"Saber" = "saber". "Conhecer" = "conocer" (personas y lugares).'},
+  it:{pt:'"Sapere" = "saber" (um fato, saber fazer). "Conoscere" = "conhecer" (pessoas e lugares).'},es:{pt:'"Saber" = "saber". "Conocer" = "conhecer" (pessoas e lugares).'}},
+ play:{pt:{en:'"Jogar" for games and sport, "tocar" for instruments.',it:'"Jogar" = "giocare", "tocar" = "suonare" (strumenti).',es:'"Jogar" = "jugar", "tocar" = "tocar" (instrumentos).'},
+  it:{pt:'"Giocare" = "jogar", "suonare" = "tocar" (instrumentos).'},es:{pt:'"Jugar" = "jogar", "tocar" = "tocar" (instrumentos).'}},
+ leave:{pt:{en:'"Sair" is to go out or depart. "Deixar" is to leave something behind, or to let.',it:'"Sair" = "uscire, partire". "Deixar" = "lasciare".',es:'"Sair" = "salir". "Deixar" = "dejar".'},
+  it:{pt:'"Partire" = "partir, sair". "Lasciare" = "deixar".'},es:{pt:'"Salir" = "sair". "Dejar" = "deixar".'}},
+ live:{pt:{en:'"Viver" is to live (a life). "Morar" is where you live: "Moro em Londres".',it:'"Viver" = vivere. "Morar" = abitare: "Moro em Londres".',es:'"Viver" = vivir en general. "Morar" = residir: "Moro em Londres".'},
+  it:{pt:'"Vivere" = viver. "Abitare" = morar: "Abito a Londra".'}},
+ like:{pt:{en:'Portuguese uses "gostar de": "Eu gosto de café" (I like coffee). It always takes "de".',it:'Il portoghese usa "gostar de": "Eu gosto de café" (mi piace il caffè). Sempre con "de".',es:'El portugués usa "gostar de": "Eu gosto de café" (me gusta el café). Siempre con "de".'},
+  it:{pt:'O italiano inverte: "Mi piace il caffè" = "o café me agrada". "Piace" para uma coisa, "piacciono" para várias.'},es:{pt:'O espanhol inverte: "Me gusta el café" = "o café me agrada". "Gusta" para uma coisa, "gustan" para várias.'}},
+ call:{pt:{en:'"Chamar" is to call someone or something by name. "Ligar" is to phone: "Te ligo amanhã".',it:'"Chamar" = chiamare (per nome). "Ligar" = telefonare: "Te ligo amanhã".',es:'"Chamar" = llamar (por el nombre). "Ligar" = telefonear: "Te ligo amanhã".'}}
+};
 const NOTES={
  be:{it:{en:'"Essere" is the main verb. Italian uses "stare" for how you are ("Come stai?"), for actions in progress ("Sto mangiando") and in "Stai zitto".',es:'"Essere" es el verbo principal. "Stare" se usa para cómo estás ("Come stai?"), acciones en curso ("Sto mangiando") y en "Stai zitto".'},
   es:{en:'Spanish splits "to be" in two. "Ser" for identity, origin, time and what something is ("Soy inglés"). "Estar" for location, feelings and states ("Estoy cansado", "¿Dónde está?").',it:'Lo spagnolo divide "essere" in due. "Ser" per identità, origine, ora e ciò che una cosa è ("Soy italiano"). "Estar" per luogo, stati d\'animo e condizioni ("Estoy cansado", "¿Dónde está?").'},
@@ -618,6 +652,7 @@ const NOTES={
  live:{it:{en:'"Vivere" is to live (a life, in a country). "Abitare" is where you live: "Abito a Londra".',es:'"Vivere" = vivir en general. "Abitare" = residir: "Abito a Londra".'}},
  like:{it:{en:'Italian flips it: "Mi piace il caffè" means "coffee pleases me". Use "piace" for one thing and "piacciono" for many.',es:'Igual que en español: "Mi piace il caffè" = "Me gusta el café".'},es:{en:'Spanish flips it: "Me gusta el café" means "coffee pleases me". Use "gusta" for one thing and "gustan" for many.',it:'Come in italiano: "Me gusta el café" = "Mi piace il caffè".'}}};
 function glossKey(k){const n=S.native,t=S.target;
+ if(n==='pt'&&k==='perf')return 'pret';
  if(t==='en'){if(k==='pret')return n==='it'?'perf':'pret';return k}
  return k}
 function findVerb(q){const p=plain(q).replace(/^to /,'');if(!p)return null;
@@ -639,7 +674,7 @@ function renderVerbs(){const l=L(),el=$('#verbsView');
  const nv=nativeVerb(r.c),ntab=VERBS.tables[S.native+':'+nv];
  if(r.list.length>1)h+=`<div class="chips">${r.list.map((x,i)=>`<button class="chip" data-vp="${i}" aria-pressed="${i===vPick}">${esc(x)}</button>`).join('')}</div>`;
  h+=`<div class="vhead"><h2>${esc(S.target==='en'?'to '+v:v)}</h2><span>${esc(S.native==='en'?'to '+nv:nv)}</span></div>`;
- const note=NOTES[r.c.en]?.[S.target]?.[S.native];if(note)h+=`<div class="note">${esc(note)}</div>`;
+ const note=NOTES_PT[r.c.en]?.[S.target]?.[S.native]||NOTES[r.c.en]?.[S.target]?.[S.native];if(note)h+=`<div class="note">${esc(note)}</div>`;
  const ks=TORD.filter(k=>tab[k]&&tab[k].some(Boolean)&&!(S.target==='en'&&(k==='subj'||k==='subjI')));
  h+=`<div class="chips tjump">${ks.map(k=>`<button class="chip" data-j="${k}">${esc(VLAB[S.target][k].split(' (')[0])}</button>`).join('')}</div>`;
  ks.forEach(k=>{const g=glossKey(k),grow=ntab&&ntab[g];const hint=VLAB[S.native][g];
@@ -672,7 +707,7 @@ function renderDict(){const l=L(),all=dictEntries();const nw=all.filter(e=>e.w).
  $('#dq').addEventListener('input',e=>{dQ=e.target.value;drawDictList()})}
 function drawDictList(){const l=L(),q=plain(dQ);
  let list=dictEntries().filter(e=>(dKind==='w')===!!e.w).filter(e=>!q||plain(e.t).includes(q)||plain(e.n).includes(q));
- const key=x=>plain(x.t).replace(/^(il|lo|la|i|gli|le|l'|el|los|las|the|a|an|un|una|uno) /,'');
+ const key=x=>plain(x.t).replace(/^(il|lo|la|i|gli|le|l'|el|los|las|the|a|an|un|una|uno|o|os|as|um|umas|uns) /,'');
  list.sort(dSort==='az'?(a,b)=>key(a).localeCompare(key(b),S.target):(a,b)=>b.f-a.f);
  if(!list.length){$('#dlist').innerHTML=`<p class="empty">${esc(l.dNone)}</p>`;return}
  let h='',last='';

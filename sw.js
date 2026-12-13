@@ -1,5 +1,5 @@
 // Offline support. Network first, so testers always get the newest version when online; the saved copy is used offline.
-const CACHE = 'passport-v4';
+const CACHE = 'passport-v5';
 const CORE = ['./', 'index.html', 'content.js', 'verbs.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
