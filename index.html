@@ -7,6 +7,15 @@
 <meta name="description" content="Learn English, Italian or Spanish one city at a time. No ads, no energy, no notifications.">
 <meta name="theme-color" content="#e4572e">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+// Test builds: if anything stops the app starting, show the reason on screen so testers can screenshot it.
+window.__errs=[];
+function __showErr(m){try{window.__errs.push(m);var b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#fde8e2;color:#7a1d05;border:2px solid #e4572e;border-radius:14px;padding:12px;font:14px/1.4 -apple-system,system-ui,sans-serif;white-space:pre-wrap;word-break:break-word';(document.body||document.documentElement).appendChild(b)}
+b.textContent='Passport could not start. Please screenshot this.\n\n'+window.__errs.join('\n')+'\n\n'+navigator.userAgent}catch(e){}}
+window.addEventListener('error',function(e){__showErr((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.code)return;__showErr('promise: '+(r&&r.message||r))});
+window.addEventListener('load',function(){setTimeout(function(){var ok=document.querySelector('#onb:not(.hide),#top:not(.hide)');if(!ok)__showErr('Nothing was shown after loading.')},1500)});
+</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
