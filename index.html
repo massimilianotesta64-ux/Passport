@@ -390,9 +390,7 @@ function webSay(text,lang,rate){
   let started=false;u.onstart=()=>started=true;u.onerror=ev=>{const c=ev&&ev.error;if(c==='interrupted'||c==='canceled')return;toast('Audio could not play. Check your volume and silent switch.')};
   // Android clips the first syllable if speak() follows cancel() at once, so give the engine a moment
   const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();
-  // warm-up: a silent lead-in utterance is queued first, so the engine's clipped start falls on it instead of the word
-  const w=new SpeechSynthesisUtterance('. .');w.lang=u.lang;if(u.voice)w.voice=u.voice;w.rate=1.4;
-  setTimeout(()=>{try{speechSynthesis.resume();if(text.trim().split(/\s+/).length<=2)speechSynthesis.speak(w);speechSynthesis.speak(u)}catch(e){}},busy?220:120);const myId=sayId;setTimeout(()=>{if(myId===sayId&&!started&&!speechSynthesis.speaking)toast('No sound? Check your volume and silent switch, or open the app in your browser.')},2500)}catch(e){toast('Audio is not available here.')}}
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}},busy?220:120);const myId=sayId;setTimeout(()=>{if(myId===sayId&&!started&&!speechSynthesis.speaking)toast('No sound? Check your volume and silent switch, or open the app in your browser.')},2500)}catch(e){toast('Audio is not available here.')}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
