@@ -510,7 +510,7 @@ function next(){
   st.innerHTML=`<div class="q">${esc(l.qType+lname(dst))}</div><div class="prompt">${tn?`<button class="spk" data-say="${esc(src)}" aria-label="Play">${SPK}</button>`:''}<span>${esc(src)}</span></div><div class="ans" id="ansRow"></div><div class="bank" id="bank">${cur.bank.map((w,i)=>`<button class="tile" data-b="${i}">${esc(w)}</button>`).join('')}</div>`;
   if(tn)say(src)}
  else if(cur.type==='type'){
-  st.innerHTML=`<div class="q">${esc(l.qType+lname(S.target))}</div><div class="prompt"><span>${esc(N(it))}</span></div><input id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${S.target}" aria-label="${esc(l.qType)}">`;
+  st.innerHTML=`<div class="q">${esc(l.qType+lname(S.target))}</div><div class="prompt"><span>${esc(N(it))}</span></div><input id="typeIn" type="text" name="answer-nofill" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" data-gramm="false" lang="${S.target}" aria-label="${esc(l.qType)}">`;
   const inp=$('#typeIn');inp.addEventListener('input',()=>$('#fbBtn').disabled=!inp.value.trim());inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim())$('#fbBtn').click()});setTimeout(()=>inp.focus(),50)}
  else if(cur.type==='speak'){
   cur.heard='';st.innerHTML=`<div class="q">${esc(l.qSpeak)}</div><div class="prompt"><button class="spk" data-say="${esc(G(it))}" aria-label="Play">${SPK}</button><span>${esc(G(it))}</span></div><div class="sub" style="text-align:center">${esc(N(it))}</div><button class="mic" id="micBtn" aria-label="${esc(l.tapMic)}">${MIC}</button><div class="sub" id="micS" style="text-align:center">${esc(l.tapMic)}</div><div class="heard" id="heard"></div>`;
@@ -666,7 +666,7 @@ function nativeVerb(c){return S.native==='en'?c.en:c[S.native][0]}
 function renderVerbs(){const l=L(),el=$('#verbsView');
  if(!VERBS){el.innerHTML=`<h1>${esc(l.vTitle)}</h1><p class="empty">…</p>`;return}
  const sugg=VERBS.concepts.slice(0,12).map(c=>S.native==='en'?'to '+c.en:c[S.native][0]);
- let h=`<h1>${esc(l.vTitle)}</h1><p class="small">${esc(l.vSub)}</p><form class="vsearch" id="vf"><input id="vq" value="${esc(vQuery)}" placeholder="${esc(l.vPh)}" autocomplete="off" autocapitalize="off" aria-label="${esc(l.vTitle)}"><button class="btn">${esc(l.vFind)}</button></form>`;
+ let h=`<h1>${esc(l.vTitle)}</h1><p class="small">${esc(l.vSub)}</p><form class="vsearch" id="vf"><input id="vq" value="${esc(vQuery)}" placeholder="${esc(l.vPh)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(l.vTitle)}"><button class="btn">${esc(l.vFind)}</button></form>`;
  const r=vQuery?findVerb(vQuery):null;
  if(!r){h+=`${vQuery?`<p class="empty">${esc(l.vNone)}</p>`:''}<div class="chips">${sugg.map(s=>`<button class="chip" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;el.innerHTML=h;return}
  if(!S.verbsSeen.includes(r.c.en)){S.verbsSeen.push(r.c.en);award('verbs',S.verbsSeen.length>=10);save()}
@@ -700,7 +700,7 @@ function renderDict(){const l=L(),all=dictEntries();const nw=all.filter(e=>e.w).
  let h=`<h1>${esc(l.dTitle)}</h1><p class="dcount">${esc(l.dCount(nw,np))}</p>`;
  if(all.length){const weak=all.filter(e=>e.s<2).length;h+=`<button class="btn" id="dPrac" style="margin:0 0 14px">${esc(weak?l.dPrac(Math.min(weak,10)):l.dPracAll)}</button>`}
  if(!all.length){$('#dictView').innerHTML=h+`<p class="empty">${esc(l.dEmpty)}</p>`;return}
- h+=`<div class="dtools"><input id="dq" value="${esc(dQ)}" placeholder="${esc(l.dSearch)}" autocomplete="off" autocapitalize="off" aria-label="${esc(l.dSearch)}"></div>
+ h+=`<div class="dtools"><input id="dq" value="${esc(dQ)}" placeholder="${esc(l.dSearch)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(l.dSearch)}"></div>
  <div class="chips"><button class="chip" data-dk="w" aria-pressed="${dKind==='w'}">${esc(l.dWords)} (${nw})</button><button class="chip" data-dk="p" aria-pressed="${dKind==='p'}">${esc(l.dPhr)} (${np})</button>
  <span style="flex-basis:100%;height:0"></span><button class="chip" data-ds="az" aria-pressed="${dSort==='az'}">${esc(l.dAz)}</button><button class="chip" data-ds="new" aria-pressed="${dSort==='new'}">${esc(l.dNew)}</button></div><div class="dlist" id="dlist"></div>`;
  $('#dictView').innerHTML=h;drawDictList();
