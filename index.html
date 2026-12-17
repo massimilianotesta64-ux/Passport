@@ -197,6 +197,8 @@ nav#tabs svg{width:26px;height:26px}
 .tense td{padding:7px 16px;border-top:1px solid var(--line);vertical-align:top}
 .tense td.p{color:var(--mute);font-weight:700;width:26%}
 .tense td.f{font-weight:800;font-size:17px}
+.vrow{cursor:pointer}.vrow:active td,.vrow.playing td{background:color-mix(in srgb,var(--sea) 12%,transparent)}
+.mini{display:inline-block;width:16px;height:16px;margin-inline-start:6px;vertical-align:-2px;color:var(--sea);opacity:.7}.mini svg{width:16px;height:16px}
 .tense td.g{color:var(--mute);font-size:14px;text-align:end}
 .empty{color:var(--mute);font-weight:600;padding:20px 0}
 .tjump{position:sticky;top:calc(58px + env(safe-area-inset-top));background:var(--bg);z-index:2;padding:6px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tjump .chip{flex:none}
@@ -300,7 +302,7 @@ en:{name:{en:'English',it:'Italian',es:'Spanish',pt:'Portuguese (Brazil)'},sub:'
  pTitle:'Your passport',lvl:'Level',cities:'Cities',badges:'Badges',words:'Words',
  sTitle:'Settings',course:'Course',iSpeak:'I speak',iLearn:'Learning',mute:'Can\'t speak now',muteS:'Skip speaking exercises for 1 hour',slow:'Slower audio',slowS:'Native audio at a gentler pace',reset:'Reset this course',resetQ:'Reset all progress for this course?',yes:'Reset',no:'Cancel',
  about:'No ads, no energy, no streaks, no notifications. Learn when you want.',sample:'Test version: 5 cities per language, 40 verbs. Progress is saved on this phone.',
- tDict:'Dictionary',dTitle:'My dictionary',dCount:(w,p)=>`${w} words · ${p} phrases`,dWords:'Words',dPhr:'Phrases',dSearch:'Search in either language',dAz:'A–Z',dNew:'Newest',dEmpty:'Your dictionary fills up as you learn. Finish a lesson and your new words appear here.',dNone:'Nothing matches.',dPrac:n=>`Practise ${n} words you're still learning`,dPracAll:'Practise my words',
+ tDict:'Dictionary',dTitle:'My dictionary',dCount:(w,p,v)=>`${w} words · ${p} phrases · ${v} verbs`,dWords:'Words',dVerbs:'Verbs',dTapVerb:'Tap a verb to see all its tenses.',dPhr:'Phrases',dSearch:'Search in either language',dAz:'A–Z',dNew:'Newest',dEmpty:'Your dictionary fills up as you learn. Finish a lesson and your new words appear here.',dNone:'Nothing matches.',dPrac:n=>`Practise ${n} words you're still learning`,dPracAll:'Practise my words',
  bdg:{first:['First steps','Finish your first lesson'],city:['First stamp','Complete a city checkpoint'],perfect:['Flawless','A lesson with no mistakes'],verbs:['Verb explorer','Look up 10 verbs'],voice:['Found my voice','Complete 5 speaking exercises'],memory:['Memory keeper','Finish a review session'],a1:['A1 traveller','Stamp all 5 cities']}},
 it:{name:{en:'Inglese',it:'Italiano',es:'Spagnolo',pt:'Portoghese (Brasile)'},sub:'Impara inglese, italiano, spagnolo o portoghese una città alla volta.',q1:'Parlo',q2:'Voglio imparare',start:'Inizia',promise:['Niente pubblicità','Niente energia da ricaricare','Nessuna notifica','Gratis'],
  tPath:'Percorso',tVerbs:'Verbi',tPass:'Passaporto',tSet:'Impostazioni',unit:'Unità',l1:'Parole',l2:'Frasi',l3:'Pratica',cp:'Traguardo',jump:'Salta qui',
@@ -312,7 +314,7 @@ it:{name:{en:'Inglese',it:'Italiano',es:'Spagnolo',pt:'Portoghese (Brasile)'},su
  pTitle:'Il tuo passaporto',lvl:'Livello',cities:'Città',badges:'Medaglie',words:'Parole',
  sTitle:'Impostazioni',course:'Corso',iSpeak:'Parlo',iLearn:'Imparo',mute:'Non posso parlare ora',muteS:'Salta gli esercizi orali per 1 ora',slow:'Audio più lento',slowS:'Audio madrelingua a ritmo più calmo',reset:'Azzera questo corso',resetQ:'Azzerare tutti i progressi di questo corso?',yes:'Azzera',no:'Annulla',
  about:'Niente pubblicità, niente energia, niente serie, niente notifiche. Impari quando vuoi.',sample:'Versione di prova: 5 città per lingua, 40 verbi. I progressi restano su questo telefono.',
- tDict:'Dizionario',dTitle:'Il mio dizionario',dCount:(w,p)=>`${w} parole · ${p} frasi`,dWords:'Parole',dPhr:'Frasi',dSearch:'Cerca in una delle due lingue',dAz:'A–Z',dNew:'Più recenti',dEmpty:'Il dizionario si riempie mentre impari. Finisci una lezione e le parole nuove appariranno qui.',dNone:'Nessun risultato.',dPrac:n=>`Esercitati su ${n} parole ancora da imparare`,dPracAll:'Esercitati con le mie parole',
+ tDict:'Dizionario',dTitle:'Il mio dizionario',dCount:(w,p,v)=>`${w} parole · ${p} frasi · ${v} verbi`,dWords:'Parole',dVerbs:'Verbi',dTapVerb:'Tocca un verbo per vedere tutti i tempi.',dPhr:'Frasi',dSearch:'Cerca in una delle due lingue',dAz:'A–Z',dNew:'Più recenti',dEmpty:'Il dizionario si riempie mentre impari. Finisci una lezione e le parole nuove appariranno qui.',dNone:'Nessun risultato.',dPrac:n=>`Esercitati su ${n} parole ancora da imparare`,dPracAll:'Esercitati con le mie parole',
  bdg:{first:['Primi passi','Finisci la prima lezione'],city:['Primo timbro','Completa il traguardo di una città'],perfect:['Senza errori','Una lezione senza sbagli'],verbs:['Esploratore di verbi','Cerca 10 verbi'],voice:['Ho trovato la voce','Completa 5 esercizi orali'],memory:['Memoria di ferro','Finisci un ripasso'],a1:['Viaggiatore A1','Timbra tutte e 5 le città']}},
 es:{name:{en:'Inglés',it:'Italiano',es:'Español',pt:'Portugués (Brasil)'},sub:'Aprende inglés, italiano, español o portugués ciudad a ciudad.',q1:'Hablo',q2:'Quiero aprender',start:'Empezar',promise:['Sin anuncios','Sin energía que recargar','Sin notificaciones','Gratis'],
  tPath:'Ruta',tVerbs:'Verbos',tPass:'Pasaporte',tSet:'Ajustes',unit:'Unidad',l1:'Palabras',l2:'Frases',l3:'Práctica',cp:'Prueba',jump:'Saltar aquí',
@@ -324,7 +326,7 @@ es:{name:{en:'Inglés',it:'Italiano',es:'Español',pt:'Portugués (Brasil)'},sub
  pTitle:'Tu pasaporte',lvl:'Nivel',cities:'Ciudades',badges:'Medallas',words:'Palabras',
  sTitle:'Ajustes',course:'Curso',iSpeak:'Hablo',iLearn:'Aprendo',mute:'No puedo hablar ahora',muteS:'Salta los ejercicios orales durante 1 hora',slow:'Audio más lento',slowS:'Audio nativo a un ritmo más tranquilo',reset:'Reiniciar este curso',resetQ:'¿Reiniciar todo el progreso de este curso?',yes:'Reiniciar',no:'Cancelar',
  about:'Sin anuncios, sin energía, sin rachas, sin notificaciones. Aprende cuando quieras.',sample:'Versión de prueba: 5 ciudades por idioma, 40 verbos. El progreso se guarda en este teléfono.',
- tDict:'Diccionario',dTitle:'Mi diccionario',dCount:(w,p)=>`${w} palabras · ${p} frases`,dWords:'Palabras',dPhr:'Frases',dSearch:'Busca en cualquiera de los dos idiomas',dAz:'A–Z',dNew:'Recientes',dEmpty:'Tu diccionario se llena mientras aprendes. Termina una lección y tus palabras nuevas aparecerán aquí.',dNone:'Sin resultados.',dPrac:n=>`Practica ${n} palabras que aún estás aprendiendo`,dPracAll:'Practica mis palabras',
+ tDict:'Diccionario',dTitle:'Mi diccionario',dCount:(w,p,v)=>`${w} palabras · ${p} frases · ${v} verbos`,dWords:'Palabras',dVerbs:'Verbos',dTapVerb:'Toca un verbo para ver todos sus tiempos.',dPhr:'Frases',dSearch:'Busca en cualquiera de los dos idiomas',dAz:'A–Z',dNew:'Recientes',dEmpty:'Tu diccionario se llena mientras aprendes. Termina una lección y tus palabras nuevas aparecerán aquí.',dNone:'Sin resultados.',dPrac:n=>`Practica ${n} palabras que aún estás aprendiendo`,dPracAll:'Practica mis palabras',
  bdg:{first:['Primeros pasos','Termina tu primera lección'],city:['Primer sello','Completa la prueba de una ciudad'],perfect:['Impecable','Una lección sin fallos'],verbs:['Explorador de verbos','Busca 10 verbos'],voice:['Encontré mi voz','Completa 5 ejercicios orales'],memory:['Memoria de elefante','Termina un repaso'],a1:['Viajero A1','Sella las 5 ciudades']}}
 ,pt:{name:{en:'Inglês',it:'Italiano',es:'Espanhol',pt:'Português'},sub:'Aprenda inglês, italiano, espanhol ou português uma cidade de cada vez.',q1:'Eu falo',q2:'Quero aprender',start:'Começar',promise:['Sem anúncios','Sem energia para recarregar','Sem notificações','Grátis'],
  tPath:'Trilha',tVerbs:'Verbos',tPass:'Passaporte',tSet:'Ajustes',unit:'Unidade',l1:'Palavras',l2:'Frases',l3:'Prática',cp:'Desafio',jump:'Pular para cá',
@@ -336,7 +338,7 @@ es:{name:{en:'Inglés',it:'Italiano',es:'Español',pt:'Portugués (Brasil)'},sub
  pTitle:'Seu passaporte',lvl:'Nível',cities:'Cidades',badges:'Medalhas',words:'Palavras',
  sTitle:'Ajustes',course:'Curso',iSpeak:'Eu falo',iLearn:'Aprendo',mute:'Não posso falar agora',muteS:'Pular exercícios de fala por 1 hora',slow:'Áudio mais lento',slowS:'Áudio nativo num ritmo mais calmo',reset:'Zerar este curso',resetQ:'Zerar todo o progresso deste curso?',yes:'Zerar',no:'Cancelar',
  about:'Sem anúncios, sem energia, sem sequências, sem notificações. Aprenda quando quiser.',sample:'Versão de teste: 5 cidades por idioma, 40 verbos. O progresso fica salvo neste celular.',
- tDict:'Dicionário',dTitle:'Meu dicionário',dCount:(w,p)=>`${w} palavras · ${p} frases`,dWords:'Palavras',dPhr:'Frases',dSearch:'Busque em qualquer um dos idiomas',dAz:'A–Z',dNew:'Recentes',dEmpty:'Seu dicionário vai se enchendo enquanto você aprende. Termine uma lição e as palavras novas aparecem aqui.',dNone:'Nada encontrado.',dPrac:n=>`Pratique ${n} palavras que você ainda está aprendendo`,dPracAll:'Praticar minhas palavras',
+ tDict:'Dicionário',dTitle:'Meu dicionário',dCount:(w,p,v)=>`${w} palavras · ${p} frases · ${v} verbos`,dWords:'Palavras',dVerbs:'Verbos',dTapVerb:'Toque num verbo para ver todos os tempos.',dPhr:'Frases',dSearch:'Busque em qualquer um dos idiomas',dAz:'A–Z',dNew:'Recentes',dEmpty:'Seu dicionário vai se enchendo enquanto você aprende. Termine uma lição e as palavras novas aparecem aqui.',dNone:'Nada encontrado.',dPrac:n=>`Pratique ${n} palavras que você ainda está aprendendo`,dPracAll:'Praticar minhas palavras',
  bdg:{first:['Primeiros passos','Termine sua primeira lição'],city:['Primeiro carimbo','Complete o desafio de uma cidade'],perfect:['Impecável','Uma lição sem erros'],verbs:['Explorador de verbos','Procure 10 verbos'],voice:['Encontrei minha voz','Complete 5 exercícios de fala'],memory:['Memória de elefante','Termine uma revisão'],a1:['Viajante A1','Carimbe as 5 cidades']}}
 };
 const BICON={first:'<path d="M5 19l4-9 4 5 3-3 3 7z"/>',city:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>',perfect:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',verbs:'<path d="M4 6h16M4 12h10M4 18h13"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>',memory:'<path d="M12 4a8 8 0 1 0 8 8M12 8v4l3 2"/>',a1:'<path d="M4 20l8-16 8 16M7 14h10"/>'};
@@ -678,12 +680,16 @@ function renderVerbs(){const l=L(),el=$('#verbsView');
  ks.forEach(k=>{const g=glossKey(k),grow=ntab&&ntab[g];const hint=VLAB[S.native][g];
   const rows=tab[k].map((f,i)=>{if(!f)return'';const pre=k==='subj'?SUBP[S.target][0]:'';
    let gl='';if(grow&&grow[i]){const gp=g==='subj'?SUBP[S.native][0]:g==='subjI'?SUBP[S.native][1]:'';gl=(k==='imp'?'':gp+PRO[S.native][i]+' ')+grow[i]}
-   return `<tr><td class="p">${k==='imp'?'':esc(pre+PRO[S.target][i])}</td><td class="f">${esc(f)}</td><td class="g">${esc(gl)}</td></tr>`}).join('');
+   const one=k==='imp'?f:(pre+PRO[S.target][i].split('/')[0].replace(/\s*\(.*\)/,'')+' '+f);
+   return `<tr class="vrow" data-vf="${esc(one)}" tabindex="0" role="button" aria-label="${esc(one)}"><td class="p">${k==='imp'?'':esc(pre+PRO[S.target][i])}</td><td class="f">${esc(f)}<span class="mini" aria-hidden="true">${SPK}</span></td><td class="g">${esc(gl)}</td></tr>`}).join('');
   const sayTxt=tab[k].map((f,i)=>f?(k==='imp'?f:PRO[S.target][i].split('/')[0].replace(/\s*\(.*\)/,'')+' '+f):'').filter(Boolean).join(', ');
   h+=`<div class="tense" id="t-${k}"><h3><div>${esc(VLAB[S.target][k])}<small>≈ ${esc(hint)}</small></div><button class="spk" data-vs="${esc(sayTxt)}" aria-label="Play">${SPK}</button></h3><table><tbody>${rows}</tbody></table></div>`});
  el.innerHTML=h}
+$('#verbsView').addEventListener('keydown',e=>{const tr=e.target.closest&&e.target.closest('tr[data-vf]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();say(tr.dataset.vf)}});
 $('#verbsView').addEventListener('submit',e=>{e.preventDefault();vQuery=$('#vq').value;vPick=0;renderVerbs()});
-$('#verbsView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('#verbsView').addEventListener('click',e=>{const tr=e.target.closest('tr[data-vf]');
+ if(tr){wake();say(tr.dataset.vf);document.querySelectorAll('.vrow.playing').forEach(x=>x.classList.remove('playing'));tr.classList.add('playing');setTimeout(()=>tr.classList.remove('playing'),900);return}
+ const b=e.target.closest('button');if(!b)return;
  if(b.dataset.v){vQuery=b.dataset.v;vPick=0;renderVerbs()}
  else if(b.dataset.vp){vPick=+b.dataset.vp;renderVerbs()}
  else if(b.dataset.vs)say(b.dataset.vs)
@@ -694,16 +700,26 @@ let dKind='w',dSort='az',dQ='';
 function dictEntries(){const it=C().items,out=[];
  for(const [k,v] of Object.entries(it)){const r=itemByKey(k);if(!r)continue;out.push({k,w:r.w,t:G(r.it),n:N(r.it),s:v.s,f:v.f||v.t,city:G(r.u.city)})}
  return out}
-function renderDict(){const l=L(),all=dictEntries();const nw=all.filter(e=>e.w).length,np=all.length-nw;
- let h=`<h1>${esc(l.dTitle)}</h1><p class="dcount">${esc(l.dCount(nw,np))}</p>`;
+function verbEntries(){if(!VERBS)return[];const out=[];
+ S.verbsSeen.forEach(en=>{const c=VERBS.concepts.find(x=>x.en===en);if(!c)return;
+  const tv=S.target==='en'?[c.en]:c[S.target],nv=nativeVerb(c);
+  tv.forEach(v=>out.push({v,label:S.target==='en'?'to '+v:v,n:S.native==='en'?'to '+nv:nv}))});
+ return out}
+function renderDict(){const l=L(),all=dictEntries(),vb=verbEntries();const nw=all.filter(e=>e.w).length,np=all.length-nw;
+ let h=`<h1>${esc(l.dTitle)}</h1><p class="dcount">${esc(l.dCount(nw,np,vb.length))}</p>`;
+ if(!all.length&&vb.length&&dKind!=='v')dKind='v';
  if(all.length){const weak=all.filter(e=>e.s<2).length;h+=`<button class="btn" id="dPrac" style="margin:0 0 14px">${esc(weak?l.dPrac(Math.min(weak,10)):l.dPracAll)}</button>`}
- if(!all.length){$('#dictView').innerHTML=h+`<p class="empty">${esc(l.dEmpty)}</p>`;return}
+ if(!all.length&&!vb.length){$('#dictView').innerHTML=h+`<p class="empty">${esc(l.dEmpty)}</p>`;return}
  h+=`<div class="dtools"><input id="dq" value="${esc(dQ)}" placeholder="${esc(l.dSearch)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(l.dSearch)}"></div>
- <div class="chips"><button class="chip" data-dk="w" aria-pressed="${dKind==='w'}">${esc(l.dWords)} (${nw})</button><button class="chip" data-dk="p" aria-pressed="${dKind==='p'}">${esc(l.dPhr)} (${np})</button>
+ <div class="chips"><button class="chip" data-dk="w" aria-pressed="${dKind==='w'}">${esc(l.dWords)} (${nw})</button><button class="chip" data-dk="p" aria-pressed="${dKind==='p'}">${esc(l.dPhr)} (${np})</button><button class="chip" data-dk="v" aria-pressed="${dKind==='v'}">${esc(l.dVerbs)} (${vb.length})</button>
  <span style="flex-basis:100%;height:0"></span><button class="chip" data-ds="az" aria-pressed="${dSort==='az'}">${esc(l.dAz)}</button><button class="chip" data-ds="new" aria-pressed="${dSort==='new'}">${esc(l.dNew)}</button></div><div class="dlist" id="dlist"></div>`;
  $('#dictView').innerHTML=h;drawDictList();
  $('#dq').addEventListener('input',e=>{dQ=e.target.value;drawDictList()})}
 function drawDictList(){const l=L(),q=plain(dQ);
+ if(dKind==='v'){let vb=verbEntries().filter(e=>!q||plain(e.label).includes(q)||plain(e.n).includes(q));
+  vb.sort((a,b)=>plain(a.v).localeCompare(plain(b.v),S.target));
+  if(!vb.length){$('#dlist').innerHTML=`<p class="empty">${esc(l.dNone)}</p>`;return}
+  $('#dlist').innerHTML=`<p class="small">${esc(l.dTapVerb)}</p>`+vb.map(e=>`<div class="dl"><button class="spk" data-say="${esc(e.label)}" aria-label="Play">${SPK}</button><button class="vopen" data-open="${esc(e.v)}" style="text-align:start;flex:1;min-height:44px"><b lang="${S.target}">${esc(e.label)}</b><small>${esc(e.n)}</small></button><span class="city" aria-hidden="true">›</span></div>`).join('');return}
  let list=dictEntries().filter(e=>(dKind==='w')===!!e.w).filter(e=>!q||plain(e.t).includes(q)||plain(e.n).includes(q));
  const key=x=>plain(x.t).replace(/^(il|lo|la|i|gli|le|l'|el|los|las|the|a|an|un|una|uno|o|os|as|um|umas|uns) /,'');
  list.sort(dSort==='az'?(a,b)=>key(a).localeCompare(key(b),S.target):(a,b)=>b.f-a.f);
@@ -714,6 +730,7 @@ function drawDictList(){const l=L(),q=plain(dQ);
   h+=`<div class="dl"><button class="spk" data-say="${esc(e.t)}" aria-label="Play">${SPK}</button><div><b lang="${S.target}">${esc(e.t)}</b><small>${esc(e.n)}</small></div><div class="meta"><span class="dots" aria-label="${lv}/3">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span><span class="city">${esc(e.city)}</span></div></div>`});
  $('#dlist').innerHTML=h}
 $('#dictView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wake();
+ if(b.dataset.open){vQuery=b.dataset.open;vPick=0;show('verbs');return}
  if(b.id==='dPrac'){const all=dictEntries();let pick=all.filter(x=>x.s<2);
   if(!pick.length)pick=all.slice().sort((a,b)=>(a.s-b.s)||(a.f-b.f));
   pick=shuf(pick).sort((a,b)=>a.s-b.s).slice(0,10);startLesson(buildFromKeys(pick.map(x=>x.k)),{kind:'rev'});return}
