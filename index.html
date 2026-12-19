@@ -266,6 +266,29 @@ nav#tabs svg{width:26px;height:26px}
 </style>
 <main id="setView" class="hide"></main>
 
+<style>
+#tut{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom))}
+#tut > div{max-width:560px;width:100%;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.ttop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ttop .skip{margin-inline-start:auto;color:var(--mute);font-weight:800;padding:0 8px}
+.tlang{display:flex;gap:6px}
+.tlang{flex-wrap:nowrap}.tlang button{border:2px solid var(--line);border-radius:12px;padding:0 7px;font-weight:800;font-size:13px;min-height:40px;display:flex;align-items:center;gap:4px}
+.ttop{flex-wrap:nowrap}.ttop .skip{flex:none}
+.tlang button[aria-pressed=true]{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,transparent)}
+.tlang .flag{width:18px;height:13px;border-radius:3px}
+.tart{border-radius:28px;display:grid;place-items:center;color:#fff;flex:1 1 auto;min-height:150px;max-height:42vh;position:relative;overflow:hidden}
+.tart svg{width:42%;max-width:170px;height:auto}
+.tart .n{position:absolute;left:16px;top:12px;font:600 15px Fredoka;opacity:.85}
+.tcard h2{font-size:30px;margin:4px 0 8px}
+.tcard p{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.tlisten{display:inline-flex;align-items:center;gap:8px;background:var(--sea);color:#fff;border-radius:14px;padding:0 16px;font-weight:800;width:auto;align-self:flex-start}
+.tlisten svg{width:22px;height:22px}
+.tdots{display:flex;gap:6px;justify-content:center}
+.tdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s}
+.tdots i.on{width:24px;background:var(--red)}
+.tnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+</style>
+<section id="tut" class="hide" role="dialog" aria-modal="true" aria-label="Tour"><div id="tutIn"></div></section>
 <nav id="tabs" class="hide"><div>
  <button data-tab="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="tPath">Path</span></button>
  <button data-tab="verbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h13"/><circle cx="19" cy="15" r="3"/></svg><span data-t="tVerbs">Verbs</span></button>
@@ -423,7 +446,7 @@ function renderOnb(){
 $('#onb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){pickN=b.dataset.n;if(pickT===pickN)pickT=null;renderOnb()}
  else if(b.dataset.t){pickT=b.dataset.t;renderOnb()}
- else if(b.id==='onbGo'){S.native=pickN;S.target=pickT;C();save();boot()}});
+ else if(b.id==='onbGo'){S.native=pickN;S.target=pickT;C();save();boot();openTour()}});
 
 // ---------- shell ----------
 let tab='path';
@@ -738,6 +761,40 @@ $('#dictView').addEventListener('click',e=>{const b=e.target.closest('button');i
  else if(b.dataset.dk){dKind=b.dataset.dk;renderDict()}
  else if(b.dataset.ds){dSort=b.dataset.ds;renderDict()}});
 
+// ---------- tour ----------
+const TUT={"en": {"listen": "Listen", "stop": "Stop", "next": "Next", "back": "Back", "skip": "Skip", "done": "Start learning", "row": "How Passport works", "rowS": "Replay the quick tour", "lang": "Tour language", "cards": [["Welcome to Passport", "Learn a new language one city at a time. It is free, with no ads, no energy to refill and no notifications. Learn whenever you want, for as long as you want."], ["Your path", "Each city has three short lessons and a checkpoint conversation. Already know the basics? Take any city’s checkpoint to jump ahead."], ["Lessons", "You will choose, listen, build sentences, type and speak. Mistakes simply come back later in the lesson. Can’t talk right now? Tap “Can’t speak now” to skip speaking for an hour, with no penalty."], ["Verbs", "Type any verb, in your language or the one you are learning, to see every tense. Tap a single form to hear how it sounds."], ["Your dictionary", "Every new word and phrase is added automatically, with its translation and audio. Green dots show how well you know each one, and you can practise the ones you are still learning."], ["Your passport", "Finish a city to earn its stamp. Collect badges as you go, and watch your level grow."], ["Many languages, one app", "You can learn more than one language. Switch course in Settings at any time: each language keeps its own progress, words and stamps, so you never lose anything."]]}, "it": {"listen": "Ascolta", "stop": "Stop", "next": "Avanti", "back": "Indietro", "skip": "Salta", "done": "Inizia a imparare", "row": "Come funziona Passport", "rowS": "Rivedi il tour veloce", "lang": "Lingua del tour", "cards": [["Benvenuto in Passport", "Impara una nuova lingua una città alla volta. È gratis: niente pubblicità, niente energia da ricaricare, nessuna notifica. Impari quando vuoi e quanto vuoi."], ["Il tuo percorso", "Ogni città ha tre brevi lezioni e una conversazione finale. Conosci già le basi? Fai il traguardo di una città per saltare avanti."], ["Le lezioni", "Sceglierai, ascolterai, costruirai frasi, scriverai e parlerai. Gli errori tornano semplicemente più avanti nella lezione. Non puoi parlare? Tocca “Non posso parlare ora” per saltare gli esercizi orali per un’ora, senza penalità."], ["I verbi", "Scrivi un verbo, nella tua lingua o in quella che stai imparando, per vedere tutti i tempi. Tocca una forma per sentire come si pronuncia."], ["Il tuo dizionario", "Ogni parola e frase nuova viene aggiunta da sola, con traduzione e audio. I pallini verdi mostrano quanto la conosci, e puoi esercitarti su quelle che stai ancora imparando."], ["Il tuo passaporto", "Completa una città per ottenere il suo timbro. Raccogli medaglie strada facendo e guarda crescere il tuo livello."], ["Tante lingue, una sola app", "Puoi imparare più di una lingua. Cambia corso nelle Impostazioni quando vuoi: ogni lingua conserva i suoi progressi, parole e timbri, così non perdi mai niente."]]}, "es": {"listen": "Escuchar", "stop": "Parar", "next": "Siguiente", "back": "Atrás", "skip": "Saltar", "done": "Empezar a aprender", "row": "Cómo funciona Passport", "rowS": "Vuelve a ver el recorrido", "lang": "Idioma del recorrido", "cards": [["Bienvenido a Passport", "Aprende un nuevo idioma ciudad a ciudad. Es gratis: sin anuncios, sin energía que recargar y sin notificaciones. Aprende cuando quieras y todo lo que quieras."], ["Tu ruta", "Cada ciudad tiene tres lecciones cortas y una conversación final. ¿Ya sabes lo básico? Haz la prueba de cualquier ciudad para avanzar."], ["Las lecciones", "Vas a elegir, escuchar, formar frases, escribir y hablar. Los errores simplemente vuelven más adelante en la lección. ¿No puedes hablar? Toca “No puedo hablar ahora” para saltar los ejercicios orales durante una hora, sin penalización."], ["Los verbos", "Escribe cualquier verbo, en tu idioma o en el que aprendes, para ver todos los tiempos. Toca una forma para oír cómo suena."], ["Tu diccionario", "Cada palabra y frase nueva se añade sola, con su traducción y audio. Los puntos verdes muestran cuánto la dominas, y puedes practicar las que aún estás aprendiendo."], ["Tu pasaporte", "Completa una ciudad para conseguir su sello. Gana medallas por el camino y mira cómo sube tu nivel."], ["Muchos idiomas, una sola app", "Puedes aprender más de un idioma. Cambia de curso en Ajustes cuando quieras: cada idioma guarda su propio progreso, palabras y sellos, así que nunca pierdes nada."]]}, "pt": {"listen": "Ouvir", "stop": "Parar", "next": "Próximo", "back": "Voltar", "skip": "Pular", "done": "Começar a aprender", "row": "Como o Passport funciona", "rowS": "Rever o tour rápido", "lang": "Idioma do tour", "cards": [["Bem-vindo ao Passport", "Aprenda um novo idioma uma cidade de cada vez. É grátis: sem anúncios, sem energia para recarregar e sem notificações. Aprenda quando quiser, pelo tempo que quiser."], ["Sua trilha", "Cada cidade tem três lições curtas e uma conversa de desafio. Já sabe o básico? Faça o desafio de qualquer cidade para avançar."], ["As lições", "Você vai escolher, ouvir, montar frases, escrever e falar. Os erros simplesmente voltam mais tarde na lição. Não pode falar agora? Toque em “Não posso falar agora” para pular os exercícios de fala por uma hora, sem penalidade."], ["Os verbos", "Digite qualquer verbo, na sua língua ou na que está aprendendo, para ver todos os tempos. Toque numa forma para ouvir como se pronuncia."], ["Seu dicionário", "Cada palavra e frase nova é adicionada sozinha, com tradução e áudio. Os pontos verdes mostram o quanto você já sabe, e você pode praticar as que ainda está aprendendo."], ["Seu passaporte", "Complete uma cidade para ganhar o carimbo dela. Ganhe medalhas pelo caminho e veja seu nível subir."], ["Vários idiomas, um só app", "Você pode aprender mais de um idioma. Troque de curso nos Ajustes quando quiser: cada idioma guarda o próprio progresso, palavras e carimbos, então você nunca perde nada."]]}};
+const TICON=[
+ '<rect x="30" y="16" width="60" height="88" rx="8" fill="#1d6fa5"/><circle cx="60" cy="52" r="19" fill="none" stroke="#ffc847" stroke-width="5"/><path d="M41 52h38M60 33c-9 11-9 27 0 38M60 33c9 11 9 27 0 38" stroke="#ffc847" stroke-width="4" fill="none"/><rect x="44" y="82" width="32" height="6" rx="3" fill="#ffc847"/>',
+ '<path d="M20 96c20-6 20-30 40-30s20 24 40 18" stroke="#fff" stroke-width="5" stroke-dasharray="4 9" stroke-linecap="round" fill="none"/><circle cx="20" cy="96" r="9" fill="#ffc847"/><circle cx="60" cy="66" r="9" fill="#fff"/><path d="M100 30c-11 0-18 8-18 17 0 13 18 31 18 31s18-18 18-31c0-9-7-17-18-17z" fill="#ffc847"/><circle cx="100" cy="47" r="6" fill="#e4572e"/>',
+ '<rect x="18" y="22" width="56" height="40" rx="14" fill="#fff"/><path d="M34 62l-6 14 18-14" fill="#fff"/><rect x="50" y="56" width="54" height="36" rx="14" fill="#ffc847"/><path d="M90 92l6 12-16-12" fill="#ffc847"/><rect x="30" y="36" width="30" height="5" rx="2.5" fill="#7c3aed"/><rect x="30" y="46" width="20" height="5" rx="2.5" fill="#7c3aed"/><rect x="62" y="70" width="30" height="5" rx="2.5" fill="#7c3aed"/>',
+ '<rect x="20" y="20" width="80" height="80" rx="12" fill="#fff"/><path d="M34 40h52M34 56h34M34 72h44" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/><path d="M80 66v18l8-6 8 6V66z" fill="#ffc847"/>',
+ '<path d="M14 26h38a8 8 0 0 1 8 8v64a6 6 0 0 0-6-6H14z" fill="#fff"/><path d="M106 26H68a8 8 0 0 0-8 8v64a6 6 0 0 1 6-6h40z" fill="#ffc847"/><circle cx="76" cy="52" r="4" fill="#1f8a4c"/><circle cx="88" cy="52" r="4" fill="#1f8a4c"/><circle cx="100" cy="52" r="4" fill="rgba(0,0,0,.2)"/><path d="M24 46h24M24 58h18" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/>',
+ '<circle cx="60" cy="60" r="38" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="7 5"/><circle cx="60" cy="60" r="26" fill="none" stroke="#ffc847" stroke-width="5"/><path d="M48 60l9 9 16-18" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+ '<circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="6"/><path d="M26 60h68M60 26c-14 18-14 50 0 68M60 26c14 18 14 50 0 68" stroke="#fff" stroke-width="5" fill="none"/><path d="M92 22a44 44 0 0 1 10 30" stroke="#ffc847" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M106 44l-4 10-8-7" fill="#ffc847"/><path d="M28 98a44 44 0 0 1-10-30" stroke="#ffc847" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 76l4-10 8 7" fill="#ffc847"/>'];
+const TCOL=['#e4572e','#1d6fa5','#7c3aed','#c2410c','#0e7490','#e4572e','#1d6fa5'];
+let tutI=0,tutL='en',tutSpeaking=false;
+function openTour(){tutI=0;tutL=S.native||'en';$('#tut').classList.remove('hide');document.body.style.overflow='hidden';drawTour()}
+function closeTour(){try{speechSynthesis.cancel()}catch(e){}tutSpeaking=false;$('#tut').classList.add('hide');document.body.style.overflow='';if(!S.tutSeen){S.tutSeen=true;save()}}
+function drawTour(){const t=TUT[tutL],c=t.cards[tutI],last=tutI===t.cards.length-1;
+ $('#tutIn').innerHTML=`<div class="ttop"><div class="tlang" role="group" aria-label="${esc(t.lang)}">${LANGS.map(x=>`<button data-tl="${x}" aria-pressed="${x===tutL}">${flag(x)}${x.toUpperCase()}</button>`).join('')}</div><button class="skip" data-tx="skip">${esc(t.skip)}</button></div>
+ <div class="tart" style="background:${TCOL[tutI]}"><span class="n">${tutI+1}/${t.cards.length}</span><svg viewBox="0 0 120 120" aria-hidden="true">${TICON[tutI]}</svg></div>
+ <div class="tcard" lang="${tutL}"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p></div>
+ <button class="tlisten" data-tx="listen">${SPK}<span>${esc(tutSpeaking?t.stop:t.listen)}</span></button>
+ <div class="tdots" aria-hidden="true">${t.cards.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('')}</div>
+ <div class="tnav"><button class="ghost" data-tx="back" ${tutI?'':'style="visibility:hidden"'}>${esc(t.back)}</button><button class="btn" data-tx="${last?'done':'next'}">${esc(last?t.done:t.next)}</button></div>`}
+function tourSay(){const c=TUT[tutL].cards[tutI];
+ if(tutSpeaking){try{speechSynthesis.cancel()}catch(e){}tutSpeaking=false;drawTour();return}
+ wake();tutSpeaking=true;drawTour();say(c[0]+'. '+c[1],tutL);
+ const stopLater=()=>{tutSpeaking=false;if(!$('#tut').classList.contains('hide'))drawTour()};
+ setTimeout(function poll(){try{if(speechSynthesis.speaking||speechSynthesis.pending)return setTimeout(poll,400)}catch(e){}if(tutSpeaking)stopLater()},1500)}
+function tourGo(d){try{speechSynthesis.cancel()}catch(e){}tutSpeaking=false;tutI=Math.max(0,Math.min(TUT[tutL].cards.length-1,tutI+d));drawTour()}
+$('#tut').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tl){try{speechSynthesis.cancel()}catch(e){}tutSpeaking=false;tutL=b.dataset.tl;drawTour();return}
+ const x=b.dataset.tx;if(x==='skip'||x==='done')closeTour();else if(x==='next')tourGo(1);else if(x==='back')tourGo(-1);else if(x==='listen')tourSay()});
+let tx0=null;$('#tut').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+$('#tut').addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>60)tourGo(dx<0?1:-1)});
+document.addEventListener('keydown',e=>{if($('#tut').classList.contains('hide'))return;if(e.key==='ArrowRight')tourGo(1);if(e.key==='ArrowLeft')tourGo(-1);if(e.key==='Escape')closeTour()});
+
 // ---------- passport ----------
 function renderPass(){const l=L(),c=C();const cities=UNITS.filter(u=>c.done[lk(u.id,'cp')]).length;const words=Object.keys(c.items).length;
  let h=`<div class="pass">${flag(S.target)}<h1>${esc(l.pTitle)}</h1><div class="lvl"><span>${esc(l.lvl)} A1</span><span>${cities}/${UNITS.length}</span></div><div class="lbar"><i style="width:${100*cities/UNITS.length}%"></i></div>
@@ -753,6 +810,7 @@ function renderSet(){const l=L();const muted=Date.now()<S.muteUntil;
  <label>${esc(l.iLearn)}<select id="sT">${LANGS.filter(x=>x!==S.native).map(x=>`<option value="${x}"${x===S.target?' selected':''}>${esc(l.name[x])}</option>`).join('')}</select></label></div></div>
  <div class="row"><div><b>${esc(l.mute)}</b><small>${esc(l.muteS)}</small></div><button class="sw" role="switch" id="swM" aria-checked="${muted}" aria-label="${esc(l.mute)}"></button></div>
  <div class="row"><div><b>${esc(l.slow)}</b><small>${esc(l.slowS)}</small></div><button class="sw" role="switch" id="swS" aria-checked="${!!S.slow}" aria-label="${esc(l.slow)}"></button></div>
+ <button class="row" id="tourBtn" style="text-align:start;width:100%"><div><b>${esc(TUT[S.native].row)}</b><small>${esc(TUT[S.native].rowS)}</small></div><span style="margin-inline-start:auto;font-size:22px;color:var(--mute)" aria-hidden="true">›</span></button>
  <button class="ghost danger" id="rst">${esc(l.reset)}</button>
  <p class="small">${esc(l.about)}<br>${esc(l.sample)}</p>`}
 $('#setView').addEventListener('change',e=>{
@@ -761,13 +819,14 @@ $('#setView').addEventListener('change',e=>{
 $('#setView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='swM'){S.muteUntil=Date.now()<S.muteUntil?0:Date.now()+36e5;save();renderSet()}
  if(b.id==='swS'){S.slow=!S.slow;save();renderSet()}
+ if(b.id==='tourBtn')openTour();
  if(b.id==='rst'){const l=L();$('#dlg').innerHTML=`<div class="dlg"><div><h3>${esc(l.resetQ)}</h3><button class="btn" id="dy">${esc(l.yes)}</button><button class="ghost" id="dn">${esc(l.no)}</button></div></div>`}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dy'){S.courses[S.target]={xp:0,done:{},items:{}};save();$('#dlg').innerHTML='';show('path')}else if(e.target.id==='dn'||e.target.classList.contains('dlg'))$('#dlg').innerHTML=''});
 
 // ---------- start ----------
 window.__step='before boot';
 boot();
-window.__step='booted';try{document.getElementById('bootMsg').remove()}catch(e){}
+window.__step='booted';if(S.native&&S.target&&!S.tutSeen)setTimeout(openTour,300);try{document.getElementById('bootMsg').remove()}catch(e){}
 fetch('verbs.json').then(r=>r.json()).then(d=>{VERBS=d;if(tab==='verbs')renderVerbs()}).catch(()=>{});
 // browser speech recognition, wrapped to match the interface the lessons use
 DIC=(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null,cbP,cbF,cbS;
