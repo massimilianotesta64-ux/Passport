@@ -82,7 +82,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 #top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:2px solid var(--line)}
 #top .course{display:flex;align-items:center;gap:8px;font-weight:800}
 #top .xp{margin-inline-start:auto;font-weight:800;color:var(--redd);display:flex;align-items:center;gap:4px}
-main{flex:1;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+main{flex:1;padding-bottom:calc(var(--navh,90px) + 28px)}
 nav#tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 nav#tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav#tabs button span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -824,6 +824,9 @@ $('#setView').addEventListener('click',e=>{const b=e.target.closest('button');if
  if(b.id==='rst'){const l=L();$('#dlg').innerHTML=`<div class="dlg"><div><h3>${esc(l.resetQ)}</h3><button class="btn" id="dy">${esc(l.yes)}</button><button class="ghost" id="dn">${esc(l.no)}</button></div></div>`}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dy'){S.courses[S.target]={xp:0,done:{},items:{}};save();$('#dlg').innerHTML='';show('path')}else if(e.target.id==='dn'||e.target.classList.contains('dlg'))$('#dlg').innerHTML=''});
 
+// keep page content clear of the bottom tab bar, whatever its real height (large text settings make it taller)
+{const nav=$('#tabs');const fit=()=>{const h=nav.offsetHeight;if(h)document.documentElement.style.setProperty('--navh',h+'px')};
+ try{new ResizeObserver(fit).observe(nav)}catch(e){}addEventListener('resize',fit);setTimeout(fit,300)}
 // ---------- start ----------
 window.__step='before boot';
 boot();
