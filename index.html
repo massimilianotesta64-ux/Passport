@@ -422,7 +422,14 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 function voiceFor(lang){const want=WCODE[lang].toLowerCase(),base=lang;const vs=VOICES.filter(v=>v.lang);
  return vs.find(v=>v.lang.toLowerCase().replace('_','-')===want)||vs.find(v=>v.lang.toLowerCase().startsWith(base+'-')||v.lang.toLowerCase()===base)||null}
+const NOVOICE={en:n=>`This phone has no ${n} voice, so another voice may mispronounce words. Install it in Settings, Text-to-speech, Install voice data.`,
+ it:n=>`Questo telefono non ha una voce in ${n}: un'altra voce potrebbe pronunciare male. Installala in Impostazioni, Sintesi vocale, Installa dati vocali.`,
+ es:n=>`Este teléfono no tiene voz en ${n}: otra voz podría pronunciar mal. Instálala en Ajustes, Texto a voz, Instalar datos de voz.`,
+ pt:n=>`Este celular não tem voz em ${n}: outra voz pode pronunciar errado. Instale em Configurações, Conversão de texto em voz, Instalar dados de voz.`,
+ ro:n=>`Telefonul nu are o voce în ${n}, așa că altă voce poate pronunța greșit. Instaleaz-o din Setări, Text în vorbire, Instalează date vocale.`};
+const warnedVoice={};
 function webSay(text,lang,rate){
+ if(VOICES.length&&!voiceFor(lang)&&!warnedVoice[lang]){warnedVoice[lang]=1;try{toast(NOVOICE[S.native||'en'](L().name[lang]))}catch(e){}}
  if(!('speechSynthesis' in window)){toast('This browser has no speech voices. Try Chrome on Android or Safari on iPhone.');return}
  try{const u=new SpeechSynthesisUtterance(text);u.lang=WCODE[lang];u.rate=rate*0.95;
   const v=voiceFor(lang);if(v)u.voice=v;
