@@ -204,3 +204,50 @@ PT.forEach((p,i)=>{const u=UNITS[i];u.theme.pt=p.theme;u.city.pt=p.city;
  p.talk.forEach(([npc,ok,no],j)=>{const t=u.talk[j];t.npc.pt=npc;t.ok.pt=ok;no.forEach((x,k)=>t.no[k].pt=x)});
  u.tip.pt=p.tip;Object.entries(p.ptNotes).forEach(([lang,n])=>u.tip[lang].note.pt=n)});
 })();
+
+// ---------- Romanian layer: merged into the units above, item by item ----------
+(function(){
+const RO=[
+ {theme:'Salutări și cafea',city:'București',
+  words:['salut','bună dimineața','mulțumesc','vă rog','cafea','apă','da','la revedere'],
+  sents:['Bună dimineața, ce faci?','Sunt bine, mulțumesc.','O cafea, vă rog.','Mă numesc Marco.','Încântat de cunoștință.','Un pahar cu apă, vă rog.'],
+  talk:[['Salut! Ce dorești?','O cafea, vă rog.',['La revedere, mulțumesc.','Mă numesc Marco.']],
+        ['Încă ceva?','Un pahar cu apă, vă rog.',['Bună dimineața.','Încântat de cunoștință.']]],
+  tip:{say:'O cafea la ibric, vă rog.',note:{en:'In Romania "cafea la ibric" is strong coffee boiled in a small pot, Turkish style. Greet friends with "Salut!" and strangers with "Bună ziua!".',it:'In Romania la "cafea la ibric" è un caffè forte bollito in un pentolino, alla turca. Agli amici si dice "Salut!", agli sconosciuti "Bună ziua!".',es:'En Rumanía la "cafea la ibric" es un café fuerte hervido en un cazo pequeño, a la turca. A los amigos se les dice "Salut!" y a los desconocidos "Bună ziua!".',pt:'Na Romênia, a "cafea la ibric" é um café forte fervido num bulezinho, à moda turca. Para amigos se diz "Salut!", para desconhecidos "Bună ziua!".'}},
+  roNotes:{it:'În Italia "un caffè" înseamnă un espresso. Cere "un caffè americano" dacă vrei unul lung și nu comanda cappuccino după prânz dacă vrei să pari localnic.',es:'În Spania, la bar se spune "¿Me pones...?" (îmi pui...?) în loc de "pot să am". Un "cortado" este un espresso cu puțin lapte.',en:'În Marea Britanie "cheers" nu e doar pentru toasturi: înseamnă și "mulțumesc" și chiar "pa".',pt:'În Brazilia, "cafezinho" este o cafea mică, tare și dulce, oferită adesea gratis. Să accepți una e un gest prietenos.'}},
+ {theme:'La restaurant',city:'Cluj-Napoca',
+  words:['pâine','vin','masă','meniu','pește','carne','nota de plată','delicios'],
+  sents:['O masă pentru doi, vă rog.','Pot să văd meniul?','Aș vrea peștele.','Nu mănânc carne.','Este delicios!','Nota de plată, vă rog.'],
+  talk:[['Bună seara! Câte persoane sunteți?','O masă pentru doi, vă rog.',['Nota de plată, vă rog.','Este delicios!']],
+        ['Ce doriți să mâncați?','Aș vrea peștele.',['O masă pentru doi, vă rog.','Bună dimineața.']],
+        ['Totul în regulă?','Este delicios! Nota de plată, vă rog.',['Aș vrea peștele.','Pot să văd meniul?']]],
+  tip:{say:'Poftă bună!',note:{en:'Romanians wish each other "Poftă bună!" (enjoy your meal) before eating. In Cluj, try "varză à la Cluj", baked layers of cabbage and meat.',it:'I rumeni si augurano "Poftă bună!" (buon appetito) prima di mangiare. A Cluj prova la "varză à la Cluj", strati di cavolo e carne al forno.',es:'Los rumanos se desean "Poftă bună!" (buen provecho) antes de comer. En Cluj prueba la "varză à la Cluj", capas de col y carne al horno.',pt:'Os romenos dizem "Poftă bună!" (bom apetite) antes de comer. Em Cluj, prove a "varză à la Cluj", camadas de repolho e carne no forno.'}},
+  roNotes:{it:'Napolitanii laudă mâncarea tot timpul. "Che bontà!" (ce bunătate!) îți aduce un zâmbet, iar pe stradă pizza se împăturește "a portafoglio".',es:'În Spania chelnerul nu aduce nota până nu o ceri. Se mănâncă la prânz pe la 14 și seara după 21. În Sevilla, tapas se comandă câte o tură pe rând.',en:'În puburi nu există servire la masă: comanzi și plătești la bar. "Can I get..." e mult mai folosit decât "I would like".',pt:'Restaurantele braziliene adaugă de obicei 10% pentru serviciu la notă. În São Paulo, localurile "por quilo", unde plătești la greutate, sunt prânzul ieftin clasic.'}},
+ {theme:'Prin oraș',city:'Brașov',
+  words:['gară','bilet','tren','stradă','stânga','dreapta','drept înainte','departe'],
+  sents:['Unde este gara?','Un bilet pentru Roma, vă rog.','Faceți la stânga.','Mergeți drept înainte.','Este departe?','La ce oră pleacă trenul?'],
+  talk:[['Te pot ajuta?','Unde este gara?',['Este delicios!','O cafea, vă rog.']],
+        ['Mergi drept înainte, apoi fă la stânga.','Este departe?',['Nu mănânc carne.','Nota de plată, vă rog.']]],
+  tip:{say:'Unde e stația de autobuz?',note:{en:'Brașov\'s old town is best explored on foot. On buses, validate your ticket or card as soon as you get on, or you risk a fine.',it:'Il centro storico di Brașov si gira meglio a piedi. Sugli autobus convalida il biglietto o la carta appena sali, o rischi la multa.',es:'El casco antiguo de Brașov se recorre mejor a pie. En el autobús valida el billete o la tarjeta nada más subir, o te arriesgas a una multa.',pt:'O centro histórico de Brașov se explora melhor a pé. No ônibus, valide o bilhete ou o cartão assim que subir, senão pode levar multa.'}},
+  roNotes:{it:'Pe trenurile regionale italiene trebuie să validezi ("convalidare") biletul de hârtie înainte să urci, altfel poți primi amendă.',es:'În Barcelona se vorbește catalana pe lângă spaniolă. Indicatoarele spun "sortida" pentru ieșire, iar un "bon dia" e mereu apreciat.',en:'În autobuzele britanice faci semn cu mâna ca să oprească și îi mulțumești șoferului când cobori: "Thank you!" sau "Cheers, driver!".',pt:'În Salvador faci semn cu mâna ca să oprească autobuzul și plătești taxatorul la turnichet. "Pode me deixar aqui?" îi cere șoferului să te lase aici.'}},
+ {theme:'La cumpărături',city:'Sibiu',
+  words:['cât','ieftin','scump','magazin','card','numerar','mărime','mare'],
+  sents:['Cât costă?','Este prea scump.','Pot să plătesc cu cardul?','Aveți o mărime mai mare?','Doar mă uit.','Îl iau.'],
+  talk:[['Bună ziua, căutați ceva?','Doar mă uit.',['Unde este gara?','Nota de plată, vă rog.']],
+        ['Aceasta costă treizeci de lei.','Îl iau. Pot să plătesc cu cardul?',['Faceți la stânga.','Nu mănânc carne.']]],
+  tip:{say:'Îmi faceți o reducere?',note:{en:'In shops prices are fixed, but at the farmers\' market ("piața") a polite "Îmi faceți o reducere?" often works. Small shops may still prefer cash.',it:'Nei negozi i prezzi sono fissi, ma al mercato ("piața") un gentile "Îmi faceți o reducere?" spesso funziona. I piccoli negozi a volte preferiscono i contanti.',es:'En las tiendas los precios son fijos, pero en el mercado ("piața") un educado "Îmi faceți o reducere?" suele funcionar. Las tiendas pequeñas a veces prefieren efectivo.',pt:'Nas lojas os preços são fixos, mas na feira ("piața") um educado "Îmi faceți o reducere?" muitas vezes funciona. Lojas pequenas às vezes preferem dinheiro.'}},
+  roNotes:{it:'În magazinele din Milano prețurile sunt fixe, dar la piețe poți încerca "Mi fa uno sconto?" (îmi faceți o reducere?). Salută mereu când intri.',es:'La Mercado Central din Valencia vânzătorii vorbesc cu toată lumea la "tu". "¿Me lo dejas más barato?" e felul simpatic de a cere o reducere.',en:'În Liverpool și în nordul Angliei oamenii îți spun "love" sau "mate" chiar dacă nu te cunosc. "Ta" înseamnă mulțumesc.',pt:'La piețe precum Mercado Central din Belo Horizonte, "Faz um desconto?" e o întrebare normală. Magazinele te lasă să plătești și "parcelado", în rate, chiar și pentru lucruri mici.'}},
+ {theme:'Prieteni noi',city:'Iași',
+  words:['prieten','muncă','diseară','muzică','număr de telefon','weekend','distractiv','mâine'],
+  sents:['De unde ești?','Sunt englez.','Cu ce te ocupi?','Vrei să vii diseară?','Îmi place muzica asta.','Ne vedem mâine!'],
+  talk:[['Salut! De unde ești?','Sunt englez.',['Cât costă?','Faceți la stânga.']],
+        ['Diseară mergem la un concert. Vrei să vii?','Da! Îmi place muzica asta.',['Îl iau.','O masă pentru doi, vă rog.']],
+        ['Super! Ne vedem mâine?','Ne vedem mâine!',['Este departe?','Pot să plătesc cu cardul?']]],
+  tip:{say:'Noroc!',note:{en:'"Noroc!" means "good luck", and it is how Romanians say "cheers" when they raise a glass. Iași is a big student city, so evenings out are lively and informal.',it:'"Noroc!" significa "buona fortuna" ed è il "cin cin" dei rumeni quando alzano il bicchiere. Iași è una grande città universitaria, quindi le serate sono vivaci e informali.',es:'"Noroc!" significa "buena suerte" y es el "salud" de los rumanos al brindar. Iași es una gran ciudad universitaria, así que las noches son animadas e informales.',pt:'"Noroc!" quer dizer "boa sorte" e é o "saúde" dos romenos na hora do brinde. Iași é uma grande cidade universitária, então as noites são animadas e informais.'}},
+  roNotes:{it:'La Bologna prietenii se întâlnesc la "aperitivo" pe la 19: băutura vine cu gustări gratuite. "Ci prendiamo uno spritz?" e invitația clasică.',es:'"Quedar" înseamnă a te întâlni cu cineva: "¿Quedamos mañana?". În Granada multe baruri încă oferă un tapa gratis la fiecare băutură.',en:'În Dublin "craic" (se pronunță "crac") înseamnă distracție sau noutăți. "What\'s the craic?" înseamnă "ce mai faci?".',pt:'"Bora" (de la "vamos embora") e felul brazilian de a spune "mergem?". În Florianópolis multe planuri încep cu "Bora pra praia?" (la plajă?).'}}
+];
+RO.forEach((p,i)=>{const u=UNITS[i];u.theme.ro=p.theme;u.city.ro=p.city;
+ p.words.forEach((w,j)=>u.words[j].ro=w);p.sents.forEach((s,j)=>u.sents[j].ro=s);
+ p.talk.forEach(([npc,ok,no],j)=>{const t=u.talk[j];t.npc.ro=npc;t.ok.ro=ok;no.forEach((x,k)=>t.no[k].ro=x)});
+ u.tip.ro=p.tip;Object.entries(p.roNotes).forEach(([lang,n])=>u.tip[lang].note.ro=n)});
+})();
