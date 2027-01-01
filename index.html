@@ -46,7 +46,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 </style>
 </head>
 <body translate="no" class="notranslate">
-<p id="bootMsg" style="text-align:center;padding:40px 16px;font:16px system-ui,sans-serif;color:#5b6876">Loading Passport… (test build 8)</p>
+<p id="bootMsg" style="text-align:center;padding:40px 16px;font:16px system-ui,sans-serif;color:#5b6876">Loading Passport… (test build 9)</p>
 <div class="app">
 
 <style>
@@ -174,7 +174,7 @@ nav#tabs svg{width:26px;height:26px}
 .tip p{margin:0}
 </style>
 <section id="lesson" class="hide" aria-live="polite">
- <div class="bar"><button class="x" id="quit" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="prog"><i id="progBar" style="width:0"></i></div></div>
+ <div class="bar"><button class="x" id="quit" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="prog"><i id="progBar" style="width:0"></i></div><button class="x" id="repBtn" aria-label="Report"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button></div>
  <div id="stage"></div>
  <div id="foot"><div><div id="fbT"></div><div id="fbA"></div><button class="btn" id="fbBtn">Check</button><button class="skipl hide" id="fbSkip"></button></div></div>
 </section>
@@ -265,6 +265,11 @@ nav#tabs svg{width:26px;height:26px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:40;padding:20px}
 .dlg > div{background:var(--bg);border-radius:24px;padding:20px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px}
 .dlg h3{font-size:22px}
+.dlg textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;min-height:80px;resize:vertical}
+.dlg .about{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.dlg .about b{display:block}
+.rflag{width:36px;height:36px;min-height:36px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
+.rflag:active{background:var(--card)}
 </style>
 <main id="setView" class="hide"></main>
 
@@ -403,6 +408,8 @@ es:{name:{en:'Inglés',it:'Italiano',es:'Español',pt:'Portugués (Brasil)',ro:'
  tDict:'Wörterbuch',dTitle:'Mein Wörterbuch',dCount:(w,p,v)=>`${w} Wörter · ${p} Sätze · ${v} Verben`,dWords:'Wörter',dVerbs:'Verben',dTapVerb:'Tippe auf ein Verb, um alle Zeiten zu sehen.',dPhr:'Sätze',dSearch:'In beiden Sprachen suchen',dAz:'A–Z',dNew:'Neueste',dEmpty:'Dein Wörterbuch füllt sich beim Lernen. Schließ eine Lektion ab, und deine neuen Wörter erscheinen hier.',dNone:'Kein Treffer.',dPrac:n=>`Übe ${n} Wörter, die du noch lernst`,dPracAll:'Meine Wörter üben',
  bdg:{first:['Erste Schritte','Schließ deine erste Lektion ab'],city:['Erster Stempel','Bestehe die Prüfung einer Stadt'],perfect:['Fehlerfrei','Eine Lektion ohne Fehler'],verbs:['Verb-Entdecker','Schlag 10 Verben nach'],voice:['Meine Stimme gefunden','Mach 5 Sprechübungen'],memory:['Gedächtnis wie ein Elefant','Schließ eine Wiederholung ab'],a1:['A1-Reisender','Stempel alle 5 Städte']}}
 };
+const TX={"repFlag": {"en": "Report a mistake", "it": "Segnala un errore", "es": "Informar de un error", "fr": "Signaler une erreur", "de": "Fehler melden", "pt": "Informar um erro", "ro": "Raportează o greșeală"}, "repWhat": {"en": "What is wrong?", "it": "Cosa non va?", "es": "¿Qué está mal?", "fr": "Qu’est-ce qui ne va pas ?", "de": "Was stimmt nicht?", "pt": "O que está errado?", "ro": "Ce nu e în regulă?"}, "repCats": {"en": ["Translation", "Spelling or grammar", "Audio", "Something else"], "it": ["Traduzione", "Ortografia o grammatica", "Audio", "Altro"], "es": ["Traducción", "Ortografía o gramática", "Audio", "Otra cosa"], "fr": ["Traduction", "Orthographe ou grammaire", "Audio", "Autre chose"], "de": ["Übersetzung", "Rechtschreibung oder Grammatik", "Audio", "Etwas anderes"], "pt": ["Tradução", "Ortografia ou gramática", "Áudio", "Outra coisa"], "ro": ["Traducere", "Ortografie sau gramatică", "Audio", "Altceva"]}, "repNote": {"en": "Tell us more (optional)", "it": "Aggiungi dettagli (facoltativo)", "es": "Cuéntanos más (opcional)", "fr": "Dites-nous en plus (facultatif)", "de": "Erzähl uns mehr (optional)", "pt": "Conte mais (opcional)", "ro": "Spune-ne mai multe (opțional)"}, "repSend": {"en": "Send report", "it": "Invia segnalazione", "es": "Enviar informe", "fr": "Envoyer", "de": "Meldung senden", "pt": "Enviar", "ro": "Trimite"}, "repCopy": {"en": "Copy report", "it": "Copia segnalazione", "es": "Copiar informe", "fr": "Copier", "de": "Meldung kopieren", "pt": "Copiar", "ro": "Copiază"}, "repCopied": {"en": "Copied. Paste it into a message to Max.", "it": "Copiato. Incollalo in un messaggio a Max.", "es": "Copiado. Pégalo en un mensaje para Max.", "fr": "Copié. Collez-le dans un message à Max.", "de": "Kopiert. Füge es in eine Nachricht an Max ein.", "pt": "Copiado. Cole numa mensagem para o Max.", "ro": "Copiat. Lipește-l într-un mesaj către Max."}, "repThanks": {"en": "Thank you! Reports like this make Passport better.", "it": "Grazie! Segnalazioni come questa migliorano Passport.", "es": "¡Gracias! Informes como este mejoran Passport.", "fr": "Merci ! Ce genre de signalement améliore Passport.", "de": "Danke! Meldungen wie diese machen Passport besser.", "pt": "Obrigado! Relatos assim deixam o Passport melhor.", "ro": "Mulțumim! Astfel de rapoarte fac Passport mai bun."}, "repItem": {"en": "About", "it": "Riguarda", "es": "Sobre", "fr": "Concerne", "de": "Betrifft", "pt": "Sobre", "ro": "Despre"}, "cancel": {"en": "Cancel", "it": "Annulla", "es": "Cancelar", "fr": "Annuler", "de": "Abbrechen", "pt": "Cancelar", "ro": "Anulează"}, "bkTitle": {"en": "Back up progress", "it": "Salva i progressi", "es": "Copia de seguridad", "fr": "Sauvegarder la progression", "de": "Fortschritt sichern", "pt": "Fazer backup do progresso", "ro": "Salvează progresul"}, "bkSub": {"en": "Keep a copy in case you change phone or clear your browser", "it": "Tienine una copia se cambi telefono o cancelli i dati del browser", "es": "Guarda una copia por si cambias de teléfono o borras el navegador", "fr": "Gardez une copie si vous changez de téléphone ou videz le navigateur", "de": "Behalte eine Kopie, falls du das Handy wechselst oder den Browser löschst", "pt": "Guarde uma cópia caso troque de celular ou limpe o navegador", "ro": "Păstrează o copie în caz că schimbi telefonul sau ștergi datele browserului"}, "rsTitle": {"en": "Restore progress", "it": "Ripristina i progressi", "es": "Restaurar progreso", "fr": "Restaurer la progression", "de": "Fortschritt wiederherstellen", "pt": "Restaurar progresso", "ro": "Restaurează progresul"}, "rsSub": {"en": "From a backup file or code", "it": "Da un file o un codice di backup", "es": "Desde un archivo o código de copia", "fr": "À partir d’un fichier ou d’un code de sauvegarde", "de": "Aus einer Sicherungsdatei oder einem Code", "pt": "A partir de um arquivo ou código de backup", "ro": "Dintr-un fișier sau cod de backup"}, "bkSave": {"en": "Save backup file", "it": "Salva file di backup", "es": "Guardar archivo", "fr": "Enregistrer le fichier", "de": "Sicherungsdatei speichern", "pt": "Salvar arquivo", "ro": "Salvează fișierul"}, "bkShare": {"en": "Share backup", "it": "Condividi backup", "es": "Compartir copia", "fr": "Partager la sauvegarde", "de": "Sicherung teilen", "pt": "Compartilhar backup", "ro": "Distribuie backup-ul"}, "bkCopy": {"en": "Copy backup code", "it": "Copia codice di backup", "es": "Copiar código", "fr": "Copier le code", "de": "Sicherungscode kopieren", "pt": "Copiar código", "ro": "Copiază codul"}, "bkCopied": {"en": "Backup code copied", "it": "Codice copiato", "es": "Código copiado", "fr": "Code copié", "de": "Code kopiert", "pt": "Código copiado", "ro": "Cod copiat"}, "bkInfo": {"en": "It includes every course, your words, stamps and badges.", "it": "Include tutti i corsi, le parole, i timbri e le medaglie.", "es": "Incluye todos los cursos, tus palabras, sellos y medallas.", "fr": "Elle contient tous les cours, vos mots, tampons et badges.", "de": "Sie enthält alle Kurse, deine Wörter, Stempel und Abzeichen.", "pt": "Inclui todos os cursos, suas palavras, carimbos e medalhas.", "ro": "Include toate cursurile, cuvintele, ștampilele și medaliile."}, "rsPaste": {"en": "Paste a backup code here", "it": "Incolla qui un codice di backup", "es": "Pega aquí un código de copia", "fr": "Collez ici un code de sauvegarde", "de": "Sicherungscode hier einfügen", "pt": "Cole aqui um código de backup", "ro": "Lipește aici un cod de backup"}, "rsFile": {"en": "Choose backup file", "it": "Scegli file di backup", "es": "Elegir archivo", "fr": "Choisir un fichier", "de": "Sicherungsdatei wählen", "pt": "Escolher arquivo", "ro": "Alege fișierul"}, "rsDo": {"en": "Restore", "it": "Ripristina", "es": "Restaurar", "fr": "Restaurer", "de": "Wiederherstellen", "pt": "Restaurar", "ro": "Restaurează"}, "rsWarn": {"en": "This replaces the progress on this phone.", "it": "Sostituisce i progressi su questo telefono.", "es": "Esto reemplaza el progreso de este teléfono.", "fr": "Cela remplace la progression sur ce téléphone.", "de": "Das ersetzt den Fortschritt auf diesem Handy.", "pt": "Isso substitui o progresso deste celular.", "ro": "Aceasta înlocuiește progresul de pe acest telefon."}, "rsOk": {"en": "Progress restored", "it": "Progressi ripristinati", "es": "Progreso restaurado", "fr": "Progression restaurée", "de": "Fortschritt wiederhergestellt", "pt": "Progresso restaurado", "ro": "Progres restaurat"}, "rsBad": {"en": "That backup does not look right", "it": "Questo backup non sembra valido", "es": "Esa copia no parece correcta", "fr": "Cette sauvegarde ne semble pas valide", "de": "Diese Sicherung sieht nicht richtig aus", "pt": "Esse backup não parece válido", "ro": "Backup-ul nu pare valid"}};
+for(const k in TX)for(const l in TX[k])if(T[l])T[l][k]=TX[k][l];
 const BICON={first:'<path d="M5 19l4-9 4 5 3-3 3 7z"/>',city:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>',perfect:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',verbs:'<path d="M4 6h16M4 12h10M4 18h13"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>',memory:'<path d="M12 4a8 8 0 1 0 8 8M12 8v4l3 2"/>',a1:'<path d="M4 20l8-16 8 16M7 14h10"/>'};
 
 // ---------- state ----------
@@ -828,7 +835,7 @@ function renderVerbs(){const l=L(),el=$('#verbsView');
  if(vPick>=r.list.length)vPick=0;const v=r.list[vPick],tab=VERBS.tables[S.target+':'+v];
  const nv=nativeVerb(r.c),ntab=VERBS.tables[S.native+':'+nv];
  if(r.list.length>1)h+=`<div class="chips">${r.list.map((x,i)=>`<button class="chip" data-vp="${i}" aria-pressed="${i===vPick}">${esc(x)}</button>`).join('')}</div>`;
- h+=`<div class="vhead"><h2>${esc(vName(S.target,v))}</h2><span>${esc(vName(S.native,nv))}</span></div>`;
+ h+=`<div class="vhead"><h2>${esc(vName(S.target,v))}</h2><span>${esc(vName(S.native,nv))}</span><button class="rflag" data-rep="verb" data-rv="${esc(v)}" aria-label="${esc(l.repFlag)}" style="margin-inline-start:auto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button></div>`;
  const note=NOTES_DE[r.c.en]?.[S.target]?.[S.native]||NOTES_FR[r.c.en]?.[S.target]?.[S.native]||NOTES_RO[r.c.en]?.[S.target]?.[S.native]||NOTES_PT[r.c.en]?.[S.target]?.[S.native]||NOTES[r.c.en]?.[S.target]?.[S.native];if(note)h+=`<div class="note">${esc(note)}</div>`;
  const ks=TORD.filter(k=>tab[k]&&tab[k].some(Boolean)&&!(S.target==='en'&&(k==='subj'||k==='subjI')));
  h+=`<div class="chips tjump">${ks.map(k=>`<button class="chip" data-j="${k}">${esc(VLAB[S.target][k].split(' (')[0])}</button>`).join('')}</div>`;
@@ -882,7 +889,7 @@ function drawDictList(){const l=L(),q=plain(dQ);
  let h='',last='';
  list.forEach(e=>{if(dSort==='az'){const c=key(e).charAt(0).toUpperCase();if(c!==last){h+=`<div class="dletter">${esc(c)}</div>`;last=c}}
   const lv=e.s>=4?3:e.s>=2?2:1;
-  h+=`<div class="dl"><button class="spk" data-say="${esc(e.t)}" aria-label="Play">${SPK}</button><div><b lang="${S.target}">${esc(e.t)}</b><small>${esc(e.n)}</small></div><div class="meta"><span class="dots" aria-label="${lv}/3">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span><span class="city">${esc(e.city)}</span></div></div>`});
+  h+=`<div class="dl"><button class="spk" data-say="${esc(e.t)}" aria-label="Play">${SPK}</button><div><b lang="${S.target}">${esc(e.t)}</b><small>${esc(e.n)}</small></div><div class="meta"><button class="rflag" data-rep="dict" data-rt="${esc(e.t)}" data-rn="${esc(e.n)}" aria-label="${esc(l.repFlag)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button><span class="dots" aria-label="${lv}/3">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span><span class="city">${esc(e.city)}</span></div></div>`});
  $('#dlist').innerHTML=h}
 $('#dictView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wake();
  if(b.dataset.open){vQuery=b.dataset.open;vPick=0;show('verbs');return}
@@ -943,6 +950,8 @@ function renderSet(){const l=L();const muted=Date.now()<S.muteUntil;
  <div class="row"><div><b>${esc(l.mute)}</b><small>${esc(l.muteS)}</small></div><button class="sw" role="switch" id="swM" aria-checked="${muted}" aria-label="${esc(l.mute)}"></button></div>
  <div class="row"><div><b>${esc(l.slow)}</b><small>${esc(l.slowS)}</small></div><button class="sw" role="switch" id="swS" aria-checked="${!!S.slow}" aria-label="${esc(l.slow)}"></button></div>
  <button class="row" id="tourBtn" style="text-align:start;width:100%"><div><b>${esc(TUT[S.native].row)}</b><small>${esc(TUT[S.native].rowS)}</small></div><span style="margin-inline-start:auto;font-size:22px;color:var(--mute)" aria-hidden="true">›</span></button>
+ <button class="row" id="bkBtn" style="text-align:start;width:100%"><div><b>${esc(l.bkTitle)}</b><small>${esc(l.bkSub)}</small></div><span style="margin-inline-start:auto;font-size:22px;color:var(--mute)" aria-hidden="true">›</span></button>
+ <button class="row" id="rsBtn" style="text-align:start;width:100%"><div><b>${esc(l.rsTitle)}</b><small>${esc(l.rsSub)}</small></div><span style="margin-inline-start:auto;font-size:22px;color:var(--mute)" aria-hidden="true">›</span></button>
  <button class="ghost danger" id="rst">${esc(l.reset)}</button>
  <p class="small">${esc(l.about)}<br>${esc(l.sample)}</p>`}
 $('#setView').addEventListener('change',e=>{
@@ -952,12 +961,71 @@ $('#setView').addEventListener('click',e=>{const b=e.target.closest('button');if
  if(b.id==='swM'){S.muteUntil=Date.now()<S.muteUntil?0:Date.now()+36e5;save();renderSet()}
  if(b.id==='swS'){S.slow=!S.slow;save();renderSet()}
  if(b.id==='tourBtn')openTour();
- if(b.id==='rst'){const l=L();$('#dlg').innerHTML=`<div class="dlg"><div><h3>${esc(l.resetQ)}</h3><button class="btn" id="dy">${esc(l.yes)}</button><button class="ghost" id="dn">${esc(l.no)}</button></div></div>`}});
+ if(b.id==='bkBtn')openBackup();
+ if(b.id==='rsBtn')openRestore();
+ if(b.id==='rst'){const l=L();$('#dlg').onclick=null;$('#dlg').innerHTML=`<div class="dlg"><div><h3>${esc(l.resetQ)}</h3><button class="btn" id="dy">${esc(l.yes)}</button><button class="ghost" id="dn">${esc(l.no)}</button></div></div>`}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dy'){S.courses[S.target]={xp:0,done:{},items:{}};save();$('#dlg').innerHTML='';show('path')}else if(e.target.id==='dn'||e.target.classList.contains('dlg'))$('#dlg').innerHTML=''});
 
 // keep page content clear of the bottom tab bar, whatever its real height (large text settings make it taller)
 {const nav=$('#tabs');const fit=()=>{const h=nav.offsetHeight;if(h)document.documentElement.style.setProperty('--navh',h+'px')};
  try{new ResizeObserver(fit).observe(nav)}catch(e){}addEventListener('resize',fit);setTimeout(fit,300)}
+
+// ---------- report a mistake ----------
+const BUILD='test build 9';
+function courseLine(){return `${L().name[S.native]} → ${L().name[S.target]} (${S.native}>${S.target})`}
+function lessonCtx(){
+ if(meta&&meta.kind==='talk'&&tk){const u=tk.u;if(tk.step==='end'){const tp=u.tip[S.target];return{where:`${G(u.city)} · ${L().cp} · ${L().local}`,t:tp.say,n:tp.note[S.native]}}
+  const t=u.talk[Math.min(tk.i,u.talk.length-1)];return{where:`${G(u.city)} · ${L().cp}`,t:G(t.npc)+' / '+G(t.ok),n:N(t.npc)+' / '+N(t.ok)}}
+ const it=cur&&cur.item;if(!it)return{where:'Lesson',t:'',n:''};
+ const u=UNITS.find(x=>x.words.includes(it)||x.sents.includes(it));
+ return{where:`${u?G(u.city)+' · ':''}${meta&&meta.kind==='rev'?L().rev:(meta&&meta.n?L()['l'+meta.n]:'')} (${cur.type})`,t:G(it),n:N(it)}}
+function openReport(ctx){const l=L();let cat=0;
+ const draw=()=>{$('#dlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div><h3>${esc(l.repFlag)}</h3>
+  <div class="about"><b>${esc(l.repItem)}: ${esc(ctx.where)}</b>${esc(ctx.t)}${ctx.n?' = '+esc(ctx.n):''}</div>
+  <p class="lbl" style="margin:0">${esc(l.repWhat)}</p><div class="chips" style="margin:0">${l.repCats.map((c,i)=>`<button class="chip" data-rc="${i}" aria-pressed="${i===cat}">${esc(c)}</button>`).join('')}</div>
+  <textarea id="repNote" placeholder="${esc(l.repNote)}"></textarea>
+  <button class="btn" id="repSend">${esc(l.repSend)}</button><button class="ghost" id="repCopyB">${esc(l.repCopy)}</button><button class="ghost" id="repNo">${esc(l.cancel)}</button></div></div>`};
+ draw();
+ const text=()=>['Passport: mistake report',`Course: ${courseLine()}`,`Where: ${ctx.where}`,`Item: ${ctx.t}${ctx.n?' = '+ctx.n:''}`,`Problem: ${TX.repCats.en[cat]}`,`Note: ${($('#repNote')||{}).value||'-'}`,`App: ${BUILD}`].join('\n');
+ $('#dlg').onclick=async e=>{const b=e.target.closest('button');if(!b&&e.target.classList.contains('dlg')){$('#dlg').innerHTML='';return}if(!b)return;
+  if(b.dataset.rc!==undefined){const note=$('#repNote').value;cat=+b.dataset.rc;draw();$('#repNote').value=note;return}
+  if(b.id==='repNo'){$('#dlg').innerHTML='';return}
+  const body=text();
+  if(b.id==='repCopyB'){try{await navigator.clipboard.writeText(body);toast(l.repCopied)}catch(err){toast(body)}return}
+  if(b.id==='repSend'){let done=false;
+   if(navigator.share){try{await navigator.share({title:'Passport: mistake report',text:body});done=true}catch(err){if(err&&err.name==='AbortError')return}}
+   if(!done){location.href='mailto:?subject='+encodeURIComponent('Passport: mistake report')+'&body='+encodeURIComponent(body);done=true}
+   $('#dlg').innerHTML='';toast(l.repThanks)}}}
+$('#repBtn').addEventListener('click',()=>openReport(lessonCtx()));
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-rep]');if(!b)return;e.stopPropagation();
+ if(b.dataset.rep==='verb')openReport({where:`${L().tVerbs}: ${vName(S.target,b.dataset.rv)}`,t:vName(S.target,b.dataset.rv),n:''});
+ if(b.dataset.rep==='dict')openReport({where:L().tDict,t:b.dataset.rt,n:b.dataset.rn})},true);
+
+// ---------- backup and restore ----------
+const enc=o=>'PASSPORT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function dec(code){code=String(code||'').trim();
+ try{if(code.startsWith('{'))return JSON.parse(code);if(code.startsWith('PASSPORT1:'))return JSON.parse(decodeURIComponent(escape(atob(code.slice(10).replace(/\s+/g,'')))))}catch(e){}return null}
+const valid=o=>o&&typeof o==='object'&&o.courses&&typeof o.courses==='object'&&LANGS.includes(o.native)&&LANGS.includes(o.target);
+function openBackup(){const l=L(),code=enc(S),name=`passport-backup-${new Date().toLocaleDateString('en-CA')}.json`;
+ $('#dlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div><h3>${esc(l.bkTitle)}</h3><p class="small" style="margin:0">${esc(l.bkInfo)}</p>
+  ${navigator.canShare?`<button class="btn" id="bkShareB">${esc(l.bkShare)}</button>`:''}<button class="${navigator.canShare?'ghost':'btn'}" id="bkSaveB">${esc(l.bkSave)}</button><button class="ghost" id="bkCopyB">${esc(l.bkCopy)}</button><button class="ghost" id="bkNo">${esc(l.cancel)}</button></div></div>`;
+ const blob=()=>new Blob([JSON.stringify(S)],{type:'application/json'});
+ $('#dlg').onclick=async e=>{const b=e.target.closest('button');if(!b&&e.target.classList.contains('dlg')){$('#dlg').innerHTML='';return}if(!b)return;
+  if(b.id==='bkNo')$('#dlg').innerHTML='';
+  if(b.id==='bkCopyB'){try{await navigator.clipboard.writeText(code);toast(l.bkCopied)}catch(err){toast(l.rsBad)}}
+  if(b.id==='bkSaveB'){const a=document.createElement('a');a.href=URL.createObjectURL(blob());a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+  if(b.id==='bkShareB'){const f=new File([blob()],name,{type:'application/json'});
+   try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Passport backup'});else await navigator.share({title:'Passport backup',text:code})}catch(err){}}}}
+function openRestore(){const l=L();
+ $('#dlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div><h3>${esc(l.rsTitle)}</h3><p class="small" style="margin:0">${esc(l.rsWarn)}</p>
+  <label class="ghost" style="display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer">${esc(l.rsFile)}<input type="file" id="rsFileI" accept=".json,application/json,text/plain" style="display:none"></label>
+  <textarea id="rsCode" placeholder="${esc(l.rsPaste)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+  <button class="btn" id="rsGo">${esc(l.rsDo)}</button><button class="ghost" id="rsNo">${esc(l.cancel)}</button></div></div>`;
+ const apply=o=>{if(!valid(o)){toast(L().rsBad);return}S=Object.assign({verbsSeen:[],spoken:0,badges:[]},o,{tutSeen:true});save();$('#dlg').innerHTML='';vQuery='';boot();toast(L().rsOk)};
+ $('#rsFileI').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;apply(dec(await f.text()))});
+ $('#dlg').onclick=e=>{const b=e.target.closest('button');if(!b&&e.target.classList.contains('dlg')){$('#dlg').innerHTML='';return}if(!b)return;
+  if(b.id==='rsNo')$('#dlg').innerHTML='';if(b.id==='rsGo')apply(dec($('#rsCode').value))}}
+
 // ---------- start ----------
 window.__step='before boot';
 boot();
